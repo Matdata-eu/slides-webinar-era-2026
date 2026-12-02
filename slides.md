@@ -311,8 +311,6 @@ station: Challenges
 -->
 
 ---
-station: Quality
----
 
 # Data quality: the checks tell you where to look
 
@@ -395,8 +393,6 @@ What we get back: shared reference data, such as the border points and the code 
 -->
 
 ---
-station: Lessons
----
 
 # Lessons learnt
 
@@ -443,24 +439,30 @@ station: Open source
 
 # RINF Atlas: all of RINF on one map
 
-<div class="grid grid-cols-12 gap-5 mt-1">
+<div class="grid grid-cols-12 gap-5">
 
-<div class="col-span-7">
-<img src="/assets/rinf-atlas.png" class="shot" alt="RINF Atlas: Oslo to Lillestrøm with a line profile" />
+<div class="col-span-8">
+<Fade :shots="[
+  { src: '/assets/atlas/1-profile.png', caption: 'Line profile: speed, contact line and gauge between two stations' },
+  { src: '/assets/atlas/2-europe.png', caption: 'Every country and infrastructure manager, production and test data' },
+  { src: '/assets/atlas/3-datasets.png', caption: 'Every published dataset, with its status and date' },
+  { src: '/assets/atlas/4-describe.png', caption: 'Everything RINF knows about one element' },
+  { src: '/assets/atlas/5-graph.png', caption: 'How an element is connected to the rest' },
+]" />
 </div>
 
-<div class="col-span-5 text-sm">
+<div class="col-span-4 text-sm app-list">
 
-- **Every country**, every infrastructure manager, production and test data side by side
-- **Search and filter** by any parameter, colour the map by speed, electrification, …
-- **Line profile** between two stations, downloadable
+- **Search and filter** on any parameter
+- **Line profile** between two stations
 - **Vehicle check**: where can this train run?
-- **Data quality**: ERA's checks, shown per element on the map
-- Export to Excel, CSV or a desktop map tool
+- **Data quality**: ERA's checks, per element, on the map
+- Export to Excel or a desktop map tool
+- Version 2 runs on **TripleTrail**
 
 <div class="app-foot">
   <img src="/assets/qr/rinf-atlas.svg" alt="QR code for RINF Atlas" />
-  <div><b>rinf-atlas.matdata.eu</b><br><span>github.com/Matdata-eu/rinf-atlas · MIT licence</span></div>
+  <div><b>rinf-atlas.matdata.eu</b><br><span>github.com/Matdata-eu/rinf-atlas<br>MIT licence</span></div>
 </div>
 
 </div>
@@ -468,7 +470,7 @@ station: Open source
 </div>
 
 <!--
-[1:10] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. You can search and filter on any parameter and colour the map with it. Here: Oslo to Lillestrøm, with a line profile at the bottom: speed, contact line, energy supply, gauge along the route.
+[1:10] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. The screenshots change by themselves: a line profile from Oslo to Lillestrøm with speed, contact line and gauge along the route; the whole of Europe; the list of datasets; and the page of a single element. You can search and filter on any parameter and colour the map with it.
 There is a vehicle check: describe a train and see where it can run. And a data quality view: the result of ERA's checks, shown on the map, element by element. As an infrastructure manager you can look at your own data the way others see it, the day after you upload.
 -->
 
@@ -476,23 +478,29 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 
 # Routebook: a route book from RINF data
 
-<div class="grid grid-cols-12 gap-5 mt-1">
+<div class="grid grid-cols-12 gap-5">
 
-<div class="col-span-7">
-<img src="/assets/routebook.png" class="shot" alt="Routebook: Oslo S to Drammen" />
+<div class="col-span-8">
+<Fade :shots="[
+  { src: '/assets/routebook/1-route.png', caption: 'Oslo to Drammen: the route and what a driver meets, in order' },
+  { src: '/assets/routebook/2-schematic.png', caption: 'Schematic track diagram of the route' },
+  { src: '/assets/routebook/3-drive.png', caption: 'Drive view: the next signal, speed change or station ahead' },
+  { src: '/assets/routebook/4-strip.png', caption: 'Line strip, like a paper route book: speed, gradient, energy, train protection' },
+  { src: '/assets/routebook/5-bergen.png', caption: 'Oslo to Bergen: 455 km and 3,800 items' },
+]" />
 </div>
 
-<div class="col-span-5 text-sm">
+<div class="col-span-4 text-sm app-list">
 
-- Pick **two stations**: the route is computed on the track-level data
-- What a driver meets, **in order**: speed, gradient, tunnels, signals, switches, stations
-- Works **across borders**: Oslo to Stockholm
-- **Honest about gaps**: every item says whether it comes from RINF, is derived, or is missing
+- Pick **two stations**: the route follows the real tracks
+- Speed, gradient, tunnels, signals, switches, **in order**
+- Works **across borders**
+- **Honest about gaps**: from RINF, derived, or missing
 - Needs the micro level: a reason to publish it
 
 <div class="app-foot">
   <img src="/assets/qr/routebook.svg" alt="QR code for Routebook" />
-  <div><b>routebook.matdata.eu</b><br><span>github.com/Matdata-eu/rinf-routebook · MIT licence</span></div>
+  <div><b>routebook.matdata.eu</b><br><span>github.com/Matdata-eu/rinf-routebook<br>MIT licence</span></div>
 </div>
 
 </div>
@@ -500,13 +508,16 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 </div>
 
 <!--
-[1:00] Routebook asks: what can you do with track-level RINF data? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items.
+[1:00] Routebook asks: what can you do with track-level RINF data? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items. The other views: a schematic of the tracks, a drive view, and a strip like a paper route book.
 It works across borders, and it is honest about gaps: every line says whether the value comes from RINF, is derived, or is missing. It is a demonstration, not an operational route book. But it shows what becomes possible when infrastructure managers publish the micro level.
 -->
 
 ---
 class: tt-slide
 ---
+
+<video v-if="!$slidev.nav.isPrintMode" class="tt-video" src="/assets/tripletrail-bg.mp4" poster="/assets/tripletrail-bg.png" autoplay loop muted playsinline />
+<div class="tt-shade" />
 
 <img src="/assets/tripletrail-logo-dark.svg" class="tt-logo" alt="TripleTrail" />
 
@@ -529,14 +540,17 @@ class: tt-slide
 </div>
 
 <div class="flex flex-col gap-3 justify-center">
-<div v-click class="tt-card"><b>Behind RINF Atlas</b><span>all of RINF, 101 datasets and 40 million facts, loaded in 16 minutes on a small server</span></div>
+<div v-click class="tt-card"><b>The engine behind RINF Atlas 2</b><span>the map, the search and the checks all run on it: all of RINF, 101 datasets and 40 million facts, loaded in 16 minutes on a small server</span></div>
 <div v-click class="tt-card"><b>In testing at Bane NOR</b><span>the RINF conversion: from 26 minutes to 6</span></div>
 </div>
 
 </div>
 
 <style>
-.slidev-layout.tt-slide { background: linear-gradient(90deg, rgba(6, 10, 18, .8) 0%, rgba(6, 10, 18, .25) 55%, rgba(6, 10, 18, 0) 100%), url(/assets/tripletrail-bg.png) center / cover no-repeat, #060A12 !important; }
+.slidev-layout.tt-slide { background: url(/assets/tripletrail-bg.png) center / cover no-repeat, #060A12 !important; }
+.tt-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.tt-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(6, 10, 18, .82) 0%, rgba(6, 10, 18, .35) 55%, rgba(6, 10, 18, .1) 100%); }
+.tt-slide > *:not(.tt-video):not(.tt-shade) { position: relative; z-index: 1; }
 .tt-slide h1 { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; }
 .tt-slide h1::after { background: #F5B700 !important; box-shadow: none !important; }
 .tt-logo { height: 34px; margin-bottom: 14px; }
@@ -548,7 +562,7 @@ class: tt-slide
 
 <!--
 [1:00] The third one sits underneath. TripleTrail is a database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
-(click) It is the engine behind RINF Atlas: all of RINF, forty million facts, loaded in sixteen minutes on a small server.
+(click) It is the engine behind RINF Atlas, version 2: the map, the search and the checks you just saw all run on it. All of RINF, forty million facts, loaded in sixteen minutes on a small server.
 (click) And Bane NOR is testing it for the conversion I showed: the RINF step went from 26 minutes to 6.
 -->
 

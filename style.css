@@ -180,3 +180,4 @@ html.dark {
 .app-foot img { width: 72px; height: 72px; background: #fff; padding: 3px; border-radius: 6px; }
 .app-foot b { font-size: 15px; color: #fff; }
 .app-foot span { font-size: 11px; color: var(--c-ink-mod); }
+.app-list li { margin-bottom: 5px; line-height: 1.4; }
