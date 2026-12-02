@@ -1,9 +1,9 @@
 ---
 theme: default
-title: From asset knowledge graph to RINF
+title: One railway knowledge graph, many uses
 info: |
-  ## From asset knowledge graph to RINF
-  An infrastructure manager's journey with the ERA ontology, and open-source tools that help.
+  ## One railway knowledge graph, many uses
+  Asset management, RINF with the ERA ontology, and open-source tools that help.
   ERA webinar "Don't miss the ontology train!" · 3 December 2026.
 base: /
 routerMode: hash
@@ -16,7 +16,7 @@ mdc: true
 highlighter: shiki
 lineNumbers: false
 seoMeta:
-  ogTitle: From asset knowledge graph to RINF
+  ogTitle: One railway knowledge graph, many uses
   ogDescription: Bane NOR's journey with the ERA ontology as producer and consumer of RINF, and open-source tools for other railway users.
 drawings:
   persist: false
@@ -25,17 +25,19 @@ drawings:
 <div class="cdl-cover-inner">
 
 <div class="flex items-center gap-3 mb-6">
+  <img src="/assets/matdata.svg" class="h-9 w-9" alt="Matdata logo" />
+  <span class="text-lg font-bold">Matdata &</span>
   <img src="/assets/banenor-logo-inverted.svg" class="h-9" alt="Bane NOR logo" />
 </div>
 
 <div class="kicker">ERA webinar · Don't miss the ontology train! · 3 December 2026</div>
 
-# From asset knowledge graph to RINF
+# One railway knowledge graph, many uses
 
-<div class="cdl-sub">an infrastructure manager's journey with the ERA ontology,<br>and open-source tools that help</div>
+<div class="cdl-sub">asset management, RINF with the ERA ontology,<br>and open-source tools that help</div>
 
 <div class="mt-8 opacity-90 text-sm">
-Mathias Vanden Auweele<br>
+Mathias Vanden Auweele · Matdata<br>
 for Bane NOR's Digital Infrastructure Model (DIM)
 </div>
 
@@ -54,7 +56,7 @@ for Bane NOR's Digital Infrastructure Model (DIM)
 </style>
 
 <!--
-[0:15] Thank you. I'm Mathias. I work for Bane NOR, the Norwegian infrastructure manager, on their Digital Infrastructure Model. In the next fifteen minutes: how an infrastructure manager publishes its assets with the ERA ontology, what was hard, and some open-source tools that can help you do the same.
+[0:15] Thank you. I'm Mathias, from Matdata, and I work with Bane NOR, the Norwegian infrastructure manager, on their Digital Infrastructure Model. In the next fifteen minutes: what a knowledge graph does for an infrastructure manager, how RINF comes out of it with the ERA ontology, and some open-source tools that can help you.
 -->
 
 ---
@@ -70,10 +72,10 @@ station: Start
 <h3>Bane NOR's journey</h3>
 <ul>
 <li>One asset knowledge graph for the whole railway</li>
-<li>RINF is <b>extracted</b> from it, with the ERA ontology</li>
+<li>What it is <b>used for</b>, every day</li>
+<li>RINF is <b>one of those uses</b>, with the ERA ontology</li>
 <li>Mapping challenges and data quality</li>
-<li>Producer <b>and</b> consumer</li>
-<li>Lessons learnt</li>
+<li>Producer <b>and</b> consumer, lessons learnt</li>
 </ul>
 </div>
 
@@ -96,7 +98,7 @@ station: Start
 </style>
 
 <!--
-[0:20] Two parts. First the infrastructure manager's side: how Bane NOR produces RINF from its asset model, what the challenges were, and what we learnt. Then tools: three open-source applications built on RINF and the ERA ontology that anyone here can use tomorrow.
+[0:20] Two parts. First the infrastructure manager's side: the knowledge graph Bane NOR manages its assets in, what it is used for, and how RINF comes out of it as one of those uses. Then tools: three open-source applications built on RINF and the ERA ontology that anyone here can use tomorrow.
 -->
 
 ---
@@ -122,7 +124,59 @@ station: DIM
 
 <!--
 [0:50] DIM is not a pilot. It is in production and others depend on it. The ERTMS programme uses it as the starting point to engineer ETCS. Traffic planners calculate run times on it. Train operators get platform lengths from it. Traffic management and timetabling are next.
-And RINF, bottom left: generated straight from the same graph. That is the point for today. RINF is not a separate dataset that someone fills in once a year.
+And RINF, bottom left, is generated from the same graph. It is one use among several, not the reason the graph exists.
+-->
+
+---
+station: Value
+---
+
+# One graph, many uses
+
+<ValueTour />
+
+<!--
+[0:15] So what does one knowledge graph give an infrastructure manager, apart from RINF? Eight things run on the same graph today: a portal with files and datasets, a web page for every asset, key figures, a search you build by clicking, a map, the link to timetable planning, a quality portal and an interface for software developers. Four of them, quickly.
+-->
+
+---
+layout: full
+---
+
+<Clip full src="/assets/02-key-figures.gif" caption="Key figures, computed from the graph" />
+
+<!--
+[0:15] Key figures: how many kilometres of track, how many switches, how many signals. Computed from the graph on every build. No spreadsheet, no manual count.
+-->
+
+---
+layout: full
+---
+
+<Clip full src="/assets/08-dim-atlas.png" caption="DIM Atlas · every asset on the map, filtered by type, and a line profile of gradient and speed" />
+
+<!--
+[0:25] DIM Atlas puts every asset on a map: almost two hundred thousand objects, from stations to signals and balises. Pick a line and you get its profile: gradient and maximum speed along the route. Engineers and planners use this without knowing there is a knowledge graph underneath.
+-->
+
+---
+layout: full
+---
+
+<Clip full src="/assets/06-tps-mapping.gif" caption="The DIM network linked to the timetable-planning network, both views in sync" />
+
+<!--
+[0:20] Linking systems: the network of the timetable-planning system, matched onto ours. Point at a piece of track on our map and its counterpart lights up in their schematic. That link is what lets planning take its infrastructure data from DIM.
+-->
+
+---
+layout: full
+---
+
+<Clip full src="/assets/07-data-validation-portal.gif" caption="Data quality portal · the checks of every run, a quality score and progress over time" />
+
+<!--
+[0:15] And data quality: every run is checked, there is a score, and you see how the findings evolve. The owners of the source systems can act on it. Remember this one, it comes back with RINF.
 -->
 
 ---
@@ -162,7 +216,7 @@ Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, swit
 </style>
 
 <!--
-[1:00] So RINF is extracted. On every build of DIM, the same data that serves ETCS and planning is translated into the ERA ontology. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
+[0:50] Now RINF. It is extracted: on every build of DIM, the same data you just saw is translated into the ERA ontology. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
 Most countries publish RINF at macro level: operational points connected by sections of line.
 (click) Because DIM describes the network track by track, Norway could send the first submission at micro level: the real tracks, switches, signals and platforms, each with its position on the network.
 -->
@@ -186,9 +240,9 @@ Most countries publish RINF at macro level: operational points connected by sect
 <div class="back"><span>findings go back to the rules, to DIM, or to the owner of the source</span></div>
 
 <div class="grid grid-cols-3 gap-4 mt-6 text-sm">
-<div v-click class="glass p-3"><b class="hl-sky">We kept our own model.</b> The ERA ontology is the shared language we publish in, not the model we manage assets in.</div>
-<div v-click class="glass p-3"><b class="hl-purple">Rules, not a program.</b> Each rule says: when DIM has this, RINF gets that. They can be read, reviewed and versioned.</div>
-<div v-click class="glass p-3"><b class="hl-green">Checked like ERA checks it.</b> Same ontology, same validation shapes, every run.</div>
+<div class="glass p-3"><b class="hl-sky">We kept our own model.</b> The ERA ontology is the shared language we publish in, not the model we manage assets in.</div>
+<div class="glass p-3"><b class="hl-purple">Rules, not a program.</b> Each rule says: when DIM has this, RINF gets that. They can be read, reviewed and versioned.</div>
+<div class="glass p-3"><b class="hl-green">Checked like ERA checks it.</b> Same ontology, same validation shapes, every run.</div>
 </div>
 
 <style>
@@ -207,10 +261,8 @@ Most countries publish RINF at macro level: operational points connected by sect
 </style>
 
 <!--
-[1:10] How does it work, without the technical detail? From left to right. The source systems feed DIM. DIM is Bane NOR's own model, built on railML and RailTopoModel. Then a set of mapping rules translates DIM into the ERA ontology. The result is checked with ERA's own published validation shapes, before anything is uploaded. Findings flow back.
-(click) First choice: we kept our own model. The ERA ontology is the language we publish in. You do not have to rebuild your asset management on it to use it.
-(click) Second: the mapping is a set of rules, not a program. One rule per parameter: when DIM has this, RINF gets that. People can read and review them.
-(click) Third: we check with the same ontology and the same shapes ERA uses, on every run. No surprises at upload.
+[0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, built on railML and RailTopoModel. A set of mapping rules translates DIM into the ERA ontology, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
+Three choices. We kept our own model: the ERA ontology is the language we publish in, you don't have to rebuild your asset management on it. The mapping is a set of rules people can read, one per parameter. And we check the way ERA checks, on every run.
 -->
 
 ---
@@ -251,7 +303,7 @@ station: Challenges
 </style>
 
 <!--
-[1:30] Where was it hard? Four things.
+[1:10] Where was it hard? Four things.
 (click) One: two ways of looking at a network. DIM knows tracks and switches. RINF also wants sections of line between operational points. No system at Bane NOR had those. We derive them from the tracks, and deciding where one section ends is a modelling discussion, not a technical one.
 (click) Two: parameters nobody keeps. RINF asks for values that no asset system holds, for example the maximum permitted train length per track. The ontology lets us say "not yet available", and we do that about three thousand times. Honest, and visible.
 (click) Three: national words on European lists. Our types of stations and signals must map to ERA's code lists, and some don't match cleanly. A block post: operational point or not? Infrastructure managers answer that differently today.
@@ -294,7 +346,7 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 </style>
 
 <!--
-[1:10] Data quality. Every run is validated with ERA's shapes before we upload. That gives a list of findings, and the useful step is to give each finding an owner. There are four kinds.
+[0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. The useful step is to give each finding an owner. There are four kinds.
 Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: we say "not yet available" and plan to collect it. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
 The important part: when the source is fixed, RINF is fixed, and so is every other use of DIM. RINF validation is a free quality check on our asset data.
 -->
@@ -336,7 +388,7 @@ Publishing in a shared language turns a <span class="hl-amber">legal obligation<
 </style>
 
 <!--
-[1:00] Bane NOR is a producer of RINF. But also a consumer.
+[0:45] Bane NOR is a producer of RINF. But also a consumer.
 What we give: the network at track level, feedback on the ontology and the shapes as public issues, and experience.
 What we get back: shared reference data, such as the border points and the code lists, that we don't have to invent. A free quality check on our own assets. The networks of our neighbours in the same language, so a route from Oslo to Stockholm is one question to one dataset. And tools that others build on RINF work on our data from day one. I'll show three in a minute.
 (click) That changes RINF from a legal obligation into something we use ourselves.
@@ -349,9 +401,9 @@ station: Lessons
 # Lessons learnt
 
 <div class="mt-4 max-w-3xl mx-auto text-left space-y-3">
-<div v-click class="tkw glass"><i class="num sky">1</i><b class="hl-sky">Generate RINF, don't maintain it.</b> Extract it from the model you manage your assets in.</div>
+<div v-click class="tkw glass"><i class="num sky">1</i><b class="hl-sky">Build the graph for your own business, RINF follows.</b> Planning, ETCS, maps and RINF are views on one model.</div>
 <div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">Keep your own model, publish in the shared one.</b> The ERA ontology is the common language, the mapping is a set of readable rules.</div>
-<div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b></div>
+<div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b> A fixed source improves every use.</div>
 <div v-click class="tkw glass"><i class="num amber">4</i><b class="hl-amber">Say "not yet available".</b> A visible gap is better than a guessed value.</div>
 <div v-click class="tkw glass"><i class="num pink">5</i><b class="hl-pink">Talk back.</b> The ontology is developed in the open; issues get answered and it improves.</div>
 </div>
@@ -364,8 +416,8 @@ station: Lessons
 </style>
 
 <!--
-[1:00] Five lessons.
-(click) Generate RINF, don't maintain it. Extract it from the model you manage your assets in.
+[0:50] Five lessons.
+(click) Build the graph for your own business, and RINF follows. Planning, ETCS, the maps and RINF are views on one model. Generate RINF, don't maintain it.
 (click) Keep your own model and publish in the shared one. The mapping is a set of rules people can read.
 (click) Validate on every run and give every finding an owner.
 (click) Say "not yet available". A visible gap is better than a guessed value.
@@ -416,7 +468,7 @@ station: Open source
 </div>
 
 <!--
-[1:20] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. You can search and filter on any parameter and colour the map with it. Here: Oslo to Lillestrøm, with a line profile at the bottom: speed, contact line, energy supply, gauge along the route.
+[1:10] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. You can search and filter on any parameter and colour the map with it. Here: Oslo to Lillestrøm, with a line profile at the bottom: speed, contact line, energy supply, gauge along the route.
 There is a vehicle check: describe a train and see where it can run. And a data quality view: the result of ERA's checks, shown on the map, element by element. As an infrastructure manager you can look at your own data the way others see it, the day after you upload.
 -->
 
@@ -448,7 +500,7 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 </div>
 
 <!--
-[1:10] Routebook asks: what can you do with track-level RINF data? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items.
+[1:00] Routebook asks: what can you do with track-level RINF data? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items.
 It works across borders, and it is honest about gaps: every line says whether the value comes from RINF, is derived, or is missing. It is a demonstration, not an operational route book. But it shows what becomes possible when infrastructure managers publish the micro level.
 -->
 
@@ -495,7 +547,7 @@ class: tt-slide
 </style>
 
 <!--
-[1:10] The third one sits underneath. TripleTrail is a database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
+[1:00] The third one sits underneath. TripleTrail is a database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
 (click) It is the engine behind RINF Atlas: all of RINF, forty million facts, loaded in sixteen minutes on a small server.
 (click) And Bane NOR is testing it for the conversion I showed: the RINF step went from 26 minutes to 6.
 -->

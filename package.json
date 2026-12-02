@@ -2,7 +2,7 @@
   "name": "slides-webinar-era-2026",
   "private": true,
   "version": "1.0.0",
-  "description": "From asset knowledge graph to RINF - ERA webinar \"Don't miss the ontology train!\", 3 December 2026 (Slidev)",
+  "description": "One railway knowledge graph, many uses - ERA webinar \"Don't miss the ontology train!\", 3 December 2026 (Slidev)",
   "scripts": {
     "dev": "slidev slides.md --open",
     "build": "slidev build slides.md",
