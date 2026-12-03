@@ -21,7 +21,24 @@ drawings:
   persist: false
 ---
 
-<div class="cdl-cover-inner">
+<div class="cv-bg" />
+<div class="cv-fade" />
+<svg class="cv-stars" viewBox="0 0 980 552">
+<polygon points="669.0,142.0 671.0,148.2 677.6,148.2 672.3,152.1 674.3,158.3 669.0,154.4 663.7,158.3 665.7,152.1 660.4,148.2 667.0,148.2" />
+<polygon points="744.0,162.1 746.0,168.3 752.6,168.3 747.3,172.2 749.3,178.4 744.0,174.5 738.7,178.4 740.7,172.2 735.4,168.3 742.0,168.3" />
+<polygon points="798.9,217.0 800.9,223.2 807.5,223.2 802.2,227.1 804.2,233.3 798.9,229.4 793.6,233.3 795.6,227.1 790.3,223.2 796.9,223.2" />
+<polygon points="819.0,292.0 821.0,298.2 827.6,298.2 822.3,302.1 824.3,308.3 819.0,304.4 813.7,308.3 815.7,302.1 810.4,298.2 817.0,298.2" />
+<polygon points="798.9,367.0 800.9,373.2 807.5,373.2 802.2,377.1 804.2,383.3 798.9,379.4 793.6,383.3 795.6,377.1 790.3,373.2 796.9,373.2" />
+<polygon points="744.0,421.9 746.0,428.1 752.6,428.1 747.3,432.0 749.3,438.2 744.0,434.3 738.7,438.2 740.7,432.0 735.4,428.1 742.0,428.1" />
+<polygon points="669.0,442.0 671.0,448.2 677.6,448.2 672.3,452.1 674.3,458.3 669.0,454.4 663.7,458.3 665.7,452.1 660.4,448.2 667.0,448.2" />
+<polygon points="594.0,421.9 596.0,428.1 602.6,428.1 597.3,432.0 599.3,438.2 594.0,434.3 588.7,438.2 590.7,432.0 585.4,428.1 592.0,428.1" />
+<polygon points="539.1,367.0 541.1,373.2 547.7,373.2 542.4,377.1 544.4,383.3 539.1,379.4 533.8,383.3 535.8,377.1 530.5,373.2 537.1,373.2" />
+<polygon points="519.0,292.0 521.0,298.2 527.6,298.2 522.3,302.1 524.3,308.3 519.0,304.4 513.7,308.3 515.7,302.1 510.4,298.2 517.0,298.2" />
+<polygon points="539.1,217.0 541.1,223.2 547.7,223.2 542.4,227.1 544.4,233.3 539.1,229.4 533.8,233.3 535.8,227.1 530.5,223.2 537.1,223.2" />
+<polygon points="594.0,162.1 596.0,168.3 602.6,168.3 597.3,172.2 599.3,178.4 594.0,174.5 588.7,178.4 590.7,172.2 585.4,168.3 592.0,168.3" />
+</svg>
+
+<div class="cv-panel">
 
 <div class="flex items-center gap-3 mb-6">
   <img src="/assets/matdata.svg" class="h-9 w-9" style="filter: brightness(0) invert(1)" alt="Matdata logo" />
@@ -29,7 +46,7 @@ drawings:
   <img src="/assets/banenor-logo-inverted.svg" class="h-9" alt="Bane NOR logo" />
 </div>
 
-<div class="kicker">ERA webinar · Don't miss the ontology train! · 3 December 2026</div>
+<div class="kicker">ERA webinar · Don't miss the ontology train!<br>3 December 2026</div>
 
 # One railway knowledge graph, many uses
 
@@ -47,11 +64,18 @@ for Bane NOR's Digital Infrastructure Model (DIM)
   <div>Slides</div>
 </div>
 
-<CoverTrack />
-
 <style>
-.cover-qr { position: absolute; right: 56px; bottom: 72px; z-index: 6; text-align: center; color: #fff; font-size: 12px; opacity: .9; }
-.cover-qr img { width: 96px; height: 96px; background: #fff; padding: 4px; border-radius: 8px; margin-bottom: 4px; }
+.cv-bg { position: absolute; inset: 0; background: url(/assets/dim-background.png) -66px -204px / 1470px auto no-repeat; }
+.cv-fade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,38,92,.96) 0%, rgba(0,38,92,.88) 38%, rgba(0,38,92,.25) 62%, rgba(0,38,92,0) 100%); }
+.cv-stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #FFD617; }
+.cv-panel { position: absolute; inset: 0 46% 0 0; padding: 0 0 0 56px; display: flex; flex-direction: column; justify-content: center; color: #fff; z-index: 2; }
+.cv-panel h1 { color: #fff !important; font-size: 2.6rem !important; line-height: 1.08 !important; margin: 10px 0 0; }
+.cv-panel h1::after { margin-inline: 0 !important; margin-top: 16px; }
+.cv-panel .kicker { color: var(--c-yellow); }
+.cv-panel .cdl-sub { font-size: 1.15rem; }
+.cv-panel p { margin: 0; }
+.cover-qr { position: absolute; right: 40px; bottom: 36px; z-index: 6; text-align: center; color: #fff; font-size: 12px; opacity: .95; }
+.cover-qr img { width: 88px; height: 88px; background: #fff; padding: 4px; border-radius: 8px; margin-bottom: 4px; }
 </style>
 
 <!--
