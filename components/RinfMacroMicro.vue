@@ -38,7 +38,7 @@ const Y = 110
         <g v-for="(o, i) in ops" :key="`s${o.n}`">
           <path :d="`M ${o.x - 64} ${Y - 14} C ${o.x - 44} ${Y - 14} ${o.x - 44} ${Y - 38} ${o.x - 24} ${Y - 38} H ${o.x + 24} C ${o.x + 44} ${Y - 38} ${o.x + 44} ${Y - 14} ${o.x + 64} ${Y - 14}`" class="trk" />
           <path v-if="i !== 1" :d="`M ${o.x - 64} ${Y + 14} C ${o.x - 44} ${Y + 14} ${o.x - 44} ${Y + 38} ${o.x - 24} ${Y + 38} H ${o.x + 24} C ${o.x + 44} ${Y + 38} ${o.x + 44} ${Y + 14} ${o.x + 64} ${Y + 14}`" class="trk" />
-          <path :d="`M ${o.x - 30} ${Y - 14} L ${o.x - 10} ${Y + 14}`" class="trk thin" />
+          <path :d="`M ${o.x + 28} ${Y - 14} L ${o.x + 48} ${Y + 14}`" class="trk thin" />
           <circle v-for="dx in [-64, 64]" :key="dx" :cx="o.x + dx" :cy="Y - 14" r="3.5" class="sw" />
           <template v-if="i !== 1">
             <circle v-for="dx in [-64, 64]" :key="`b${dx}`" :cx="o.x + dx" :cy="Y + 14" r="3.5" class="sw" />

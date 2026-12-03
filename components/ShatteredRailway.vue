@@ -139,6 +139,7 @@ const captions = [
       <g class="dim" :class="{ on: s === 3 }">
         <rect :x="DX - 70" :y="DY - 24" width="140" height="48" rx="24" class="dim-pill" />
         <text :x="DX" :y="DY + 9" text-anchor="middle" class="dim-t">DIM</text>
+        <text :x="DX" :y="DY + 42" text-anchor="middle" class="dim-full">Digital Infrastructure Model</text>
       </g>
     </svg>
   </div>
@@ -174,4 +175,5 @@ const captions = [
 .dim.on { opacity: 1; transform: none; transition-delay: 1.3s; }
 .dim-pill { fill: #004494; stroke: #FFD617; stroke-width: 3; }
 .dim-t { font-family: var(--bn-font); font-weight: 700; font-size: 24px; fill: #fff; }
+.dim-full { font-family: var(--bn-font); font-weight: 700; font-size: 13px; fill: var(--c-heading); }
 </style>

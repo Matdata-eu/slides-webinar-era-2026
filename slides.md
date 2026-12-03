@@ -84,7 +84,7 @@ station: Start
 <ul>
 <li><b>RINF Atlas</b>: all of RINF on a map</li>
 <li><b>Routebook</b>: a route book from RINF data</li>
-<li><b>TripleTrail</b>: a database made for network data</li>
+<li><b>TripleTrail</b>: a fast RDF database made for network data</li>
 <li>What "free and open source" means for you</li>
 </ul>
 </div>
@@ -117,12 +117,12 @@ station: Start
 station: DIM
 ---
 
-# DIM: one asset knowledge graph, in production
+# DIM, the Digital Infrastructure Model: in production
 
 <ConsumersHub />
 
 <!--
-[0:50] DIM is not a pilot. It is in production and others depend on it. The ERTMS programme uses it as the starting point to engineer ETCS. Traffic planners calculate run times on it. Train operators get platform lengths from it. Traffic management and timetabling are next.
+[0:50] DIM, the Digital Infrastructure Model, is one asset knowledge graph, and it is not a pilot. It is in production and others depend on it. The ERTMS programme uses it as the starting point to engineer ETCS. Traffic planners calculate run times on it. Train operators get platform lengths from it. Traffic management and timetabling are next.
 And RINF, bottom left, is generated from the same graph. It is one use among several, not the reason the graph exists.
 -->
 
@@ -130,12 +130,12 @@ And RINF, bottom left, is generated from the same graph. It is one use among sev
 station: Value
 ---
 
-# One graph, many uses
+# Creating value through applications
 
 <ValueTour />
 
 <!--
-[0:15] So what does one knowledge graph give an infrastructure manager, apart from RINF? Eight things run on the same graph today: a portal with files and datasets, a web page for every asset, key figures, a search you build by clicking, a map, the link to timetable planning, a quality portal and an interface for software developers. Four of them, quickly.
+[0:15] So what does one knowledge graph give an infrastructure manager, apart from RINF? Eight things run on the same graph today: a portal with files and datasets, a web page for every asset, key figures, a search you build by clicking, a map, the link to timetable planning, a quality portal and an interface for software developers. Three of them, quickly.
 -->
 
 ---
@@ -162,16 +162,6 @@ layout: full
 layout: full
 ---
 
-<Clip full src="/assets/06-tps-mapping.gif" caption="The DIM network linked to the timetable-planning network, both views in sync" />
-
-<!--
-[0:20] Linking systems: the network of the timetable-planning system, matched onto ours. Point at a piece of track on our map and its counterpart lights up in their schematic. That link is what lets planning take its infrastructure data from DIM.
--->
-
----
-layout: full
----
-
 <Clip full src="/assets/07-data-validation-portal.gif" caption="Data quality portal · the checks of every run, a quality score and progress over time" />
 
 <!--
@@ -188,13 +178,13 @@ station: RINF
 
 <div class="col-span-2 text-sm leading-relaxed">
 
-- DIM is described with the **railML ontology**: railML 3 and RailTopoModel as a knowledge graph.
+- DIM is initially described with the **railML ontology**: railML 3 and RailTopoModel as a knowledge graph.
 - The **ERA ontology is mapped onto it**, one rule per RINF parameter.
 - RINF is **extracted on every build**: a correction in a source system reaches RINF without anyone touching RINF.
 - DIM holds the **topology**, so we can publish more than stations and lines.
 
 <div v-click class="glass p-3 mt-4 glow-sky">
-Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, switches, signals and platforms, positioned on the topology.
+We are proud to be able to say that Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, switches, signals and platforms, positioned on the topology.
 </div>
 
 </div>
@@ -216,9 +206,9 @@ Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, swit
 </style>
 
 <!--
-[0:50] Now RINF. DIM is described with the railML ontology: railML 3 and RailTopoModel, as a knowledge graph. We mapped the ERA ontology onto that, parameter by parameter, and RINF is extracted through that mapping on every build. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
+[0:50] Now RINF. DIM is initially described with the railML ontology: railML 3 and RailTopoModel, as a knowledge graph. We mapped the ERA ontology onto that, parameter by parameter, and RINF is extracted through that mapping on every build. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
 Most countries publish RINF at macro level: operational points connected by sections of line.
-(click) Because DIM holds the topology, how every track connects to the next through the switches, Norway could send the first submission at micro level: the real tracks, switches, signals and platforms, each positioned on that topology.
+(click) Because DIM holds the topology, how every track connects to the next through the switches, we are proud to say that Norway sent the first submission at micro level: the real tracks, switches, signals and platforms, each positioned on that topology.
 -->
 
 ---
@@ -271,16 +261,16 @@ station: Challenges
 
 # Where the mapping was hard
 
-<div class="grid grid-cols-2 gap-4 mt-4">
+<div class="grid grid-cols-3 gap-3 mt-3">
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-sky)">
-<h3>1 · Two ways of looking at a network</h3>
-<p>DIM knows tracks and switches. RINF also asks for <b>sections of line</b> between operational points. No source system had them: we derive them from the tracks.</p>
+<h3>1 · Similar words, different things</h3>
+<p>DIM knows the Norwegian <b>"line sections"</b>, but not RINF's <b>"sections of line"</b>. No source system had them: we derive them from the operational points.</p>
 </div>
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-amber)">
 <h3>2 · Parameters nobody keeps</h3>
-<p>RINF asks for values no asset system holds, such as the maximum permitted train length per track. We publish <b>"not yet available"</b>, about 3,000 times, instead of guessing.</p>
+<p>RINF asks for values no asset system holds, such as the maximum permitted train length per track. We are building a system to <b>fill in those blanks and manage them</b>, instead of hard-coding them in mapping rules or temporary GIS applications.</p>
 </div>
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-purple)">
@@ -290,24 +280,36 @@ station: Challenges
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-pink)">
 <h3>4 · A moving target</h3>
-<p>The ontology evolves: we already test against the <b>4.0 release candidate</b>. Other readers of RINF move later, so for a while we publish the old and the new form side by side.</p>
+<p>The ontology evolves: <b>version 4.0</b> is out. Other readers of RINF move later, so for a while we publish the old and the new form side by side, and must know which version each check uses.</p>
+</div>
+
+<div v-click class="ch glass" style="border-left:4px solid var(--c-green)">
+<h3>5 · Agreeing on meaning</h3>
+<p><b>Semantic alignment is hard</b>: what is a primary location, what does "part of" mean, what does validity mean? It is even harder when applications are already locked in to bad semantics, and the history is not helping.</p>
+</div>
+
+<div v-click class="ch glass" style="border-left:4px solid var(--c-teal)">
+<h3>6 · The checks need checking too</h3>
+<p>The shared validation rules are young. We raised <b>dozens of public issues</b>, most of them on checks that never fired or rejected valid data. Many were fixed within weeks.</p>
 </div>
 
 </div>
 
 <style>
-.ch { padding: 12px 16px; }
-.ch h3 { font-size: 1.05rem; margin: 0 0 4px; color: var(--c-heading); }
-.ch p { font-size: .9rem; line-height: 1.45; margin: 0; color: var(--c-ink-mod); }
+.ch { padding: 10px 13px; }
+.ch h3 { font-size: .98rem; margin: 0 0 4px; color: var(--c-heading); }
+.ch p { font-size: .8rem; line-height: 1.42; margin: 0; color: var(--c-ink-mod); }
 .ch p b { color: var(--c-ink); }
 </style>
 
 <!--
-[1:10] Where was it hard? Four things.
-(click) One: two ways of looking at a network. DIM knows tracks and switches. RINF also wants sections of line between operational points. No system at Bane NOR had those. We derive them from the tracks, and deciding where one section ends is a modelling discussion, not a technical one.
-(click) Two: parameters nobody keeps. RINF asks for values that no asset system holds, for example the maximum permitted train length per track. The ontology lets us say "not yet available", and we do that about three thousand times. Honest, and visible.
+[1:30] Where was it hard? Six things, quickly.
+(click) One: similar words, different things. DIM knows the Norwegian line sections, but RINF asks for sections of line, and those are not the same. No system at Bane NOR had them. We derive them from the operational points.
+(click) Two: parameters nobody keeps. RINF asks for values that no asset system holds, for example the maximum permitted train length per track. We are building a system to fill in those blanks in a way we can manage, instead of hard-coding them in the mapping rules or in temporary GIS applications.
 (click) Three: national words on European lists. Our types of stations and signals must map to ERA's code lists, and some don't match cleanly. A block post: operational point or not? Infrastructure managers answer that differently today.
-(click) Four: a moving target. The ontology improves, which is good; we already test against the 4.0 release candidate. But other readers of RINF move at their own pace, so for a while we publish the old form and the new one together.
+(click) Four: a moving target. The ontology improves, which is good; version 4.0 is out. But other readers of RINF move at their own pace, so for a while we publish the old form and the new one together, and we need to know which version of the checks an upload is validated against.
+(click) Five, the biggest one: agreeing on meaning. What is a primary location? What does "part of" mean? What does validity mean? Finding semantic alignment is hard, and even harder when applications are already locked in to bad semantics and the history is not helping.
+(click) Six: the checks need checking too. The shared validation rules are young. We raised dozens of public issues, most on checks that never fired or that rejected valid data. Many were fixed within weeks, and that is how it should work.
 -->
 
 ---
@@ -329,9 +331,9 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 </div>
 
 <div class="col-span-3 grid grid-cols-2 gap-3">
-<div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ontology does not allow.</p><i>We fix the rule.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ERA SHACL rules do not allow.</p><i>We fix the rule.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>"Not yet available", and a task to collect it.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>We are building a managed way to fill it in.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-pink)"><div class="kicker">The shared rules</div><p>A check that does not fit reality, or two checks that contradict each other.</p><i>We raise it with ERA.</i></div>
 </div>
 
@@ -345,7 +347,7 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 
 <!--
 [0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. The useful step is to give each finding an owner. There are four kinds.
-Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: we say "not yet available" and plan to collect it. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
+Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: that goes to the system we are building to fill in those blanks. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
 The important part: when the source is fixed, RINF is fixed, and so is every other use of DIM. RINF validation is a free quality check on our asset data.
 -->
 
@@ -398,10 +400,9 @@ What we get back: shared reference data, such as the border points and the code 
 
 <div class="mt-4 max-w-3xl mx-auto text-left space-y-3">
 <div v-click class="tkw glass"><i class="num sky">1</i><b class="hl-sky">Build the graph for your own business, RINF follows.</b> Planning, ETCS, maps and RINF are views on one model.</div>
-<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">Keep your own model, map the shared one onto it.</b> The ERA ontology mapped onto the railML ontology, as a set of readable rules.</div>
-<div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b> A fixed source improves every use.</div>
-<div v-click class="tkw glass"><i class="num amber">4</i><b class="hl-amber">Say "not yet available".</b> A visible gap is better than a guessed value.</div>
-<div v-click class="tkw glass"><i class="num pink">5</i><b class="hl-pink">Talk back.</b> The ontology is developed in the open; issues get answered and it improves.</div>
+<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">RDF lets several data models describe the same data.</b> Our own, railML's and ERA's, combined on the same data, work fine for us.</div>
+<div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b> A fixed source system improves every use.</div>
+<div v-click class="tkw glass"><i class="num pink">4</i><b class="hl-pink">Talk back.</b> The ontology is developed in the open; issues get answered and it improves.</div>
 </div>
 
 <style>
@@ -412,11 +413,10 @@ What we get back: shared reference data, such as the border points and the code 
 </style>
 
 <!--
-[0:50] Five lessons.
+[0:45] Four lessons.
 (click) Build the graph for your own business, and RINF follows. Planning, ETCS, the maps and RINF are views on one model. Generate RINF, don't maintain it.
-(click) Keep your own model and map the shared one onto it. For us: the ERA ontology mapped onto the railML ontology, as rules people can read.
-(click) Validate on every run and give every finding an owner.
-(click) Say "not yet available". A visible gap is better than a guessed value.
+(click) RDF lets several data models describe the same data. Our own model, railML's and ERA's, combined on the same data, work fine for us. You don't have to choose one.
+(click) Validate on every run and give every finding an owner. A fixed source system improves every use.
 (click) And talk back. The ontology is developed in the open. We filed issues, they were answered, and the ontology got better.
 -->
 
@@ -451,14 +451,16 @@ station: Open source
 ]" />
 </div>
 
-<div class="col-span-4 text-sm app-list">
+<div class="col-span-4 app-list" style="font-size:13px">
 
 - **Search and filter** on any parameter
-- **Line profile** between two stations
-- **Vehicle check**: where can this train run?
-- **Data quality**: ERA's checks, per element, on the map
-- Export to Excel or a desktop map tool
-- Version 2 runs on **TripleTrail**
+- **Thematic maps**: colour by speed, electrification, …
+- **Predefined views**: TEN-T corridors, ERTMS, …
+- **Line profile** and **vehicle check**
+- **Describe**: everything RINF knows about an element
+- **Data quality**: ERA's checks, on the map
+- **OGC Features endpoint** for GIS apps such as QGIS
+- Version 2 will run on **TripleTrail**
 
 <div class="app-foot">
   <img src="/assets/qr/rinf-atlas.svg" alt="QR code for RINF Atlas" />
@@ -470,8 +472,8 @@ station: Open source
 </div>
 
 <!--
-[1:10] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. The screenshots change by themselves: a line profile from Oslo to Lillestrøm with speed, contact line and gauge along the route; the whole of Europe; the list of datasets; and the page of a single element. You can search and filter on any parameter and colour the map with it.
-There is a vehicle check: describe a train and see where it can run. And a data quality view: the result of ERA's checks, shown on the map, element by element. As an infrastructure manager you can look at your own data the way others see it, the day after you upload.
+[1:10] RINF Atlas puts all of RINF on one map: every country, every infrastructure manager, production and test data side by side. The screenshots change by themselves: a line profile from Oslo to Lillestrøm with speed, contact line and gauge along the route; the whole of Europe; the list of datasets; and the page of a single element. You can search and filter on any parameter, colour the map with it as a thematic map, or open a predefined view such as the TEN-T corridors. Describe shows everything RINF knows about one element.
+There is a vehicle check: describe a train and see where it can run. GIS applications such as QGIS can read the data directly through a standard endpoint. And a data quality view: the result of ERA's checks, shown on the map, element by element. As an infrastructure manager you can look at your own data the way others see it, the day after you upload.
 -->
 
 ---
@@ -490,13 +492,14 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 ]" />
 </div>
 
-<div class="col-span-4 text-sm app-list">
+<div class="col-span-4 app-list" style="font-size:13px">
 
 - Pick **two stations**: the route follows the real tracks
 - Speed, gradient, tunnels, signals, switches, **in order**
 - Works **across borders**
 - **Honest about gaps**: from RINF, derived, or missing
 - Needs the micro level: a reason to publish it
+- **Possible through collaboration**: managing train drivers' route knowledge, an interface with the telematics common interface (CI)
 
 <div class="app-foot">
   <img src="/assets/qr/routebook.svg" alt="QR code for Routebook" />
@@ -509,7 +512,7 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 
 <!--
 [1:00] Routebook asks: what can you do with micro-level RINF data, the topology? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items. The other views: a schematic of the tracks, a drive view, and a strip like a paper route book.
-It works across borders, and it is honest about gaps: every line says whether the value comes from RINF, is derived, or is missing. It is a demonstration, not an operational route book. But it shows what becomes possible when infrastructure managers publish the micro level.
+It works across borders, and it is honest about gaps: every line says whether the value comes from RINF, is derived, or is missing. It is a demonstration, not an operational route book. But it shows what becomes possible when infrastructure managers publish the micro level. And more is possible through collaboration: managing the route knowledge of train drivers, or an interface with the telematics common interface.
 -->
 
 ---
@@ -521,7 +524,7 @@ class: tt-slide
 
 <img src="/assets/tripletrail-logo-dark.svg" class="tt-logo" alt="TripleTrail" />
 
-# A database made for network data
+# A fast RDF database made for network data
 
 <div class="grid grid-cols-2 gap-8 mt-2">
 
@@ -531,6 +534,7 @@ class: tt-slide
 - Understands **where things are** and **how to get from A to B**: maps and routes are built in
 - Runs **rules and validation** itself: the RINF conversion and ERA's checks
 - A drop-in for the open-source database many of us already use
+- A drop-in for RDF libraries such as **Oxigraph**, **pySHACL** and **RDFLib**
 
 <div class="app-foot">
   <img src="/assets/qr/tripletrail.svg" alt="QR code for TripleTrail" />
@@ -540,8 +544,7 @@ class: tt-slide
 </div>
 
 <div class="flex flex-col gap-3 justify-center">
-<div v-click class="tt-card"><b>The engine behind RINF Atlas 2</b><span>the map, the search and the checks all run on it: all of RINF, 101 datasets and 40 million facts, loaded in 16 minutes on a small server</span></div>
-<div v-click class="tt-card"><b>In testing at Bane NOR</b><span>the RINF conversion: from 26 minutes to 6</span></div>
+<div v-click class="tt-card"><b>The engine for the coming RINF Atlas 2</b><span>the map, the search and the checks will all run on it: all of RINF, 101 datasets and 40 million facts, loads in 16 minutes on a small server</span></div>
 </div>
 
 </div>
@@ -558,16 +561,16 @@ class: tt-slide
 .tt-slide h1 { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; }
 .tt-slide h1::after { background: #F5B700 !important; box-shadow: none !important; }
 .tt-logo { height: 34px; margin-bottom: 14px; }
-.tt-list li { margin-bottom: 8px; font-size: 1rem; line-height: 1.45; }
+.tt-list li { margin-bottom: 6px; font-size: .95rem; line-height: 1.4; }
 .tt-card { border: 1px solid rgba(120, 170, 230, .28); border-radius: 14px; background: rgba(8, 22, 42, .82); padding: 14px 16px; backdrop-filter: blur(4px); }
 .tt-card b { display: block; color: #8CC4FF !important; font-size: 1rem; }
 .tt-card span { font-size: .92rem; color: #DFE9F4; line-height: 1.4; }
 </style>
 
 <!--
-[1:00] The third one sits underneath. TripleTrail is a database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
-(click) It is the engine behind RINF Atlas, version 2: the map, the search and the checks you just saw all run on it. All of RINF, forty million facts, loaded in sixteen minutes on a small server.
-(click) And Bane NOR is testing it for the conversion I showed: the RINF step went from 26 minutes to 6.
+[1:00] The third one sits underneath. TripleTrail is a fast RDF database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
+It is a drop-in for the database many of us use, and for RDF libraries such as Oxigraph, pySHACL and RDFLib.
+(click) It is the engine for the coming version 2 of RINF Atlas, which is not finished yet: the map, the search and the checks will all run on it. All of RINF, forty million facts, loads in sixteen minutes on a small server.
 -->
 
 ---
@@ -578,7 +581,7 @@ class: tt-slide
 <div v-click class="foss glass" style="border-top:4px solid var(--c-sky)"><div class="ic">€0</div><b>Use them for free</b><p>The public sites, or your own copy. No licence fee, no account.</p></div>
 <div v-click class="foss glass" style="border-top:4px solid var(--c-green)"><div class="ic">⎘</div><b>Copy and change them</b><p>The code is public under MIT and Apache 2.0 licences. Adapt it to your network and your rules.</p></div>
 <div v-click class="foss glass" style="border-top:4px solid var(--c-amber)"><div class="ic">⇄</div><b>Ask anyone to run them</b><p>Your own IT, or any supplier you choose, can host, install or extend them. No lock-in.</p></div>
-<div v-click class="foss glass" style="border-top:4px solid var(--c-pink)"><div class="ic">☎</div><b>Support exists</b><p>The tools are maintained by Matdata, which can also offer support if you want a contract behind them.</p></div>
+<div v-click class="foss glass" style="border-top:4px solid var(--c-pink)"><div class="ic">☎</div><b>Support exists</b><p>The tools are maintained by Matdata, which can also offer support if you want or need a contract behind them.</p></div>
 </div>
 
 <div v-click class="mt-8 text-center big-quote" style="font-size:1.2rem">
@@ -597,7 +600,7 @@ class: tt-slide
 (click) You can use them for free: the public sites, or your own copy.
 (click) You can copy and change them. The code is public, under permissive licences.
 (click) You can ask anyone to host, install or adapt them: your own IT department or a supplier of your choice.
-(click) And if you want a contract behind them, support is available.
+(click) And if you want or need a contract behind them, support is available.
 (click) Many organisations hesitate with open source because of one question: who do we call when it breaks? Here there is an answer, and it doesn't have to be the same company forever.
 -->
 

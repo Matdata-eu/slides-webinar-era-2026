@@ -44,7 +44,7 @@ onUnmounted(() => timers.forEach(clearTimeout))
     <div class="core">
       <div class="ring r1" /><div class="ring r2" />
       <div class="dim">DIM</div>
-      <div class="dim-sub">one knowledge graph</div>
+      <div class="dim-sub">Digital Infrastructure<br>Model</div>
     </div>
 
     <div v-for="(c, i) in consumers" :key="c.k" class="card glass" :class="[c.tone, { on: i < shown }]" :style="{ left: `${c.x}px`, top: `${c.y}px` }">
@@ -69,7 +69,7 @@ onUnmounted(() => timers.forEach(clearTimeout))
   background: #004494; display: flex; flex-direction: column; align-items: center; justify-content: center;
   box-shadow: 0 0 0 4px #FFD617; z-index: 2; }
 .dim { font-family: var(--bn-font); font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
-.dim-sub { font-size: 11px; color: #D5E2F3; margin-top: 4px; }
+.dim-sub { font-size: 11px; color: #D5E2F3; margin-top: 4px; text-align: center; line-height: 1.2; }
 .ring { position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--c-sky); opacity: 0; }
 .ring.r2 { animation-delay: 1.5s; }
 @keyframes ripple { 0% { transform: scale(.9); opacity: .6 } 100% { transform: scale(1.5); opacity: 0 } }
