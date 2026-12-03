@@ -64,7 +64,8 @@ onUnmounted(() => timers.forEach(clearTimeout))
 @keyframes flow { to { stroke-dashoffset: -16 } }
 .link.sky, .flow.sky { stroke: var(--c-sky); } .link.amber, .flow.amber { stroke: var(--c-amber); }
 .link.green, .flow.green { stroke: var(--c-green); } .link.purple, .flow.purple { stroke: var(--c-purple); }
-.link.next, .flow.next { stroke: var(--c-ink-mod); } .link.next { stroke-dasharray: 5 5; }
+.link.next, .flow.next { stroke: var(--c-ink-mod); } .link.next { stroke-dasharray: 5 5; stroke-dashoffset: 0; opacity: 0; transition: opacity .7s ease; }
+.link.next.on { opacity: .55; }
 .core { position: absolute; left: 450px; top: 150px; transform: translate(-50%, -50%); width: 150px; height: 150px; border-radius: 50%;
   background: #004494; display: flex; flex-direction: column; align-items: center; justify-content: center;
   box-shadow: 0 0 0 4px #FFD617; z-index: 2; }
