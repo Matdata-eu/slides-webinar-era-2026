@@ -230,7 +230,7 @@ Most countries publish RINF at macro level: operational points connected by sect
 <div class="back"><span>findings go back to the rules, to DIM, or to the owner of the source</span></div>
 
 <div class="grid grid-cols-3 gap-4 mt-6 text-sm">
-<div class="glass p-3"><b class="hl-sky">We kept our own model.</b> The ERA ontology is the shared language we publish in, not the model we manage assets in.</div>
+<div class="glass p-3"><b class="hl-sky">We build from our own model and enriched it with the ERA ontology.</b> The ERA ontology is the shared language we publish in.</div>
 <div class="glass p-3"><b class="hl-purple">Rules, not a program.</b> Each rule says: when DIM has this, RINF gets that. They can be read, reviewed and versioned.</div>
 <div class="glass p-3"><b class="hl-green">Checked like ERA checks it.</b> Same ontology, same validation shapes, every run.</div>
 </div>
@@ -252,7 +252,46 @@ Most countries publish RINF at macro level: operational points connected by sect
 
 <!--
 [0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, described with the railML ontology. The mapping rules, the ERA ontology mapped onto the railML ontology, extract RINF from it, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
-Three choices. We kept our own model: the ERA ontology is the language we publish in, you don't have to rebuild your asset management on it. The mapping is a set of rules people can read, one per parameter. And we check the way ERA checks, on every run.
+Three choices. We build from our own model and enriched it with the ERA ontology: that is the shared language we publish in. The mapping is a set of rules people can read, one per parameter. And we check the way ERA checks, on every run.
+-->
+
+---
+
+# Data quality: the checks tell you where to look
+
+<div class="grid grid-cols-5 gap-6 mt-2">
+
+<div class="col-span-2 text-sm leading-relaxed">
+
+- Every run is validated with **ERA's validation shapes**, before upload.
+- Each finding gets an **owner**: it is one of four kinds.
+- Fixing the source fixes RINF **and** every other use of DIM.
+
+<div class="glass p-3 mt-4" style="border-left:4px solid var(--c-green)">
+Between two runs this week, the blocking findings went from <b class="hl-green">about 2,100 to under 300</b>: a handful of rule fixes, and one check that ERA had already corrected.
+</div>
+
+</div>
+
+<div class="col-span-3 grid grid-cols-2 gap-3">
+<div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ERA SHACL rules do not allow.</p><i>We fix the rule.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>We are building a managed way to fill it in.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-pink)"><div class="kicker">The shared rules</div><p>A check that does not fit reality, or two checks that contradict each other.</p><i>We raise it with ERA.</i></div>
+</div>
+
+</div>
+
+<style>
+.dq { padding: 10px 12px; }
+.dq p { font-size: 12.5px; line-height: 1.4; margin: 6px 0 4px; }
+.dq i { font-size: 12px; color: var(--c-ink-mod); }
+</style>
+
+<!--
+[0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. The useful step is to give each finding an owner. There are four kinds.
+Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: that goes to the system we are building to fill in those blanks. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
+The important part: when the source is fixed, RINF is fixed, and so is every other use of DIM. RINF validation is a free quality check on our asset data.
 -->
 
 ---
@@ -310,45 +349,6 @@ station: Challenges
 (click) Four: a moving target. The ontology improves, which is good; version 4.0 is out. But other readers of RINF move at their own pace, so for a while we publish the old form and the new one together, and we need to know which version of the checks an upload is validated against.
 (click) Five, the biggest one: agreeing on meaning. What is a primary location? What does "part of" mean? What does validity mean? Finding semantic alignment is hard, and even harder when applications are already locked in to bad semantics and the history is not helping.
 (click) Six: the checks need checking too. The shared validation rules are young. We raised dozens of public issues, most on checks that never fired or that rejected valid data. Many were fixed within weeks, and that is how it should work.
--->
-
----
-
-# Data quality: the checks tell you where to look
-
-<div class="grid grid-cols-5 gap-6 mt-2">
-
-<div class="col-span-2 text-sm leading-relaxed">
-
-- Every run is validated with **ERA's validation shapes**, before upload.
-- Each finding gets an **owner**: it is one of four kinds.
-- Fixing the source fixes RINF **and** every other use of DIM.
-
-<div class="glass p-3 mt-4" style="border-left:4px solid var(--c-green)">
-Between two runs this week, the blocking findings went from <b class="hl-green">about 2,100 to under 300</b>: a handful of rule fixes, and one check that ERA had already corrected.
-</div>
-
-</div>
-
-<div class="col-span-3 grid grid-cols-2 gap-3">
-<div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ERA SHACL rules do not allow.</p><i>We fix the rule.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>We are building a managed way to fill it in.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-pink)"><div class="kicker">The shared rules</div><p>A check that does not fit reality, or two checks that contradict each other.</p><i>We raise it with ERA.</i></div>
-</div>
-
-</div>
-
-<style>
-.dq { padding: 10px 12px; }
-.dq p { font-size: 12.5px; line-height: 1.4; margin: 6px 0 4px; }
-.dq i { font-size: 12px; color: var(--c-ink-mod); }
-</style>
-
-<!--
-[0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. The useful step is to give each finding an owner. There are four kinds.
-Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: that goes to the system we are building to fill in those blanks. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
-The important part: when the source is fixed, RINF is fixed, and so is every other use of DIM. RINF validation is a free quality check on our asset data.
 -->
 
 ---
