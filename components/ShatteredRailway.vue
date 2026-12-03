@@ -58,11 +58,11 @@ const byId = (id: string) => nodes.find(n => n.id === id)!
 const edges: [number, number, string][] = rel.map(([a, b, l]) => [byId(a).i, byId(b).i, l])
 
 const clusters = [
-  { name: 'Maintenance', tone: '#FAC414', items: ['Track segment', 'Maintenance centre', 'LevelCrossing', 'Switch', 'Switch heating', 'Signal'] },
-  { name: 'Timetabling', tone: '#B494DB', items: ['Track segment', 'Train', 'Station', 'PlatformEdge', 'SpeedSection', 'HorizontalCurve'] },
-  { name: 'Finance', tone: '#64C8FA', items: ['Track segment', 'AccountingSection', 'Client', 'Investment project', 'Government', 'PPIP'] },
-  { name: 'Energy', tone: '#35DE6D', items: ['Track segment', 'Substation', 'Grid operator', 'Power distribution shelter', 'SectionInsulator', 'Siding'] },
-  { name: 'Projects', tone: '#EB518F', items: ['Track segment', 'Investment project', 'LevelCrossing', 'Road', 'VerticalSlope', 'Station'] },
+  { name: 'Maintenance', tone: '#A66A00', items: ['Track segment', 'Maintenance centre', 'LevelCrossing', 'Switch', 'Switch heating', 'Signal'] },
+  { name: 'Timetabling', tone: '#4F5F9A', items: ['Track segment', 'Train', 'Station', 'PlatformEdge', 'SpeedSection', 'HorizontalCurve'] },
+  { name: 'Finance', tone: '#0E6BB8', items: ['Track segment', 'AccountingSection', 'Client', 'Investment project', 'Government', 'PPIP'] },
+  { name: 'Energy', tone: '#1A7F4B', items: ['Track segment', 'Substation', 'Grid operator', 'Power distribution shelter', 'SectionInsulator', 'Siding'] },
+  { name: 'Projects', tone: '#8E3B5E', items: ['Track segment', 'Investment project', 'LevelCrossing', 'Road', 'VerticalSlope', 'Station'] },
 ]
 const CW = 176, CG = 9, CX0 = (W - (clusters.length * CW + (clusters.length - 1) * CG)) / 2
 const boxX = (c: number) => CX0 + c * (CW + CG)
@@ -102,9 +102,9 @@ const captions = [
     <svg :viewBox="`0 0 ${W} ${H + 30}`" class="svg">
       <defs>
         <radialGradient id="sr-glow">
-          <stop offset="0" stop-color="#64C8FA" stop-opacity=".35" />
-          <stop offset=".6" stop-color="#8D66BA" stop-opacity=".12" />
-          <stop offset="1" stop-color="#8D66BA" stop-opacity="0" />
+          <stop offset="0" stop-color="#0E6BB8" stop-opacity=".10" />
+          <stop offset=".6" stop-color="#0E6BB8" stop-opacity=".04" />
+          <stop offset="1" stop-color="#0E6BB8" stop-opacity="0" />
         </radialGradient>
       </defs>
       <ellipse :cx="CX" :cy="CY" rx="470" ry="210" fill="url(#sr-glow)" class="halo" :class="{ on: s === 3 }" />
@@ -132,7 +132,7 @@ const captions = [
       <g v-for="p in pieces" :key="p.key" class="piece" :class="{ copy: !p.primary, show: p.primary || s === 2 }"
         :style="{ transform: place(p), transitionDelay: `${rnd(p.n.i, 10) * 250}ms` }">
         <rect :x="-pw(p.n.l) / 2" y="-11" :width="pw(p.n.l)" height="22" rx="11" class="pill"
-          :style="s === 2 ? { stroke: p.tone, fill: 'rgba(11,12,28,.95)' } : {}" :class="{ track: p.n.l === 'Track segment' && s === 2 }" />
+          :style="s === 2 ? { stroke: p.tone, fill: '#fff' } : {}" :class="{ track: p.n.l === 'Track segment' && s === 2 }" />
         <text y="4" text-anchor="middle" class="pl">{{ p.n.l }}</text>
       </g>
 
@@ -147,31 +147,31 @@ const captions = [
 <style scoped>
 .sr { position: relative; }
 .cap { min-height: 64px; }
-.cap .h { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.55rem; line-height: 1.2;
-  background: linear-gradient(90deg, #fff, #D0AAFD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cap .h { font-family: var(--bn-font); font-weight: 700; font-size: 1.55rem; line-height: 1.2;
+  color: var(--c-heading); }
 .cap .sub { font-size: 15px; color: var(--c-ink-mod); margin-top: 2px; }
 .svg { width: 100%; height: 360px; display: block; overflow: visible; }
-.edge { stroke: #64C8FA; stroke-width: 1.1; opacity: .4; transition: opacity .5s ease; }
+.edge { stroke: #0E6BB8; stroke-width: 1.1; opacity: .4; transition: opacity .5s ease; }
 .edge.gone { opacity: 0; }
-.elab { font-size: 8.5px; fill: #A6A8C1; opacity: .9; transition: opacity .5s ease; paint-order: stroke; stroke: #0A0B1A; stroke-width: 3px; }
+.elab { font-size: 8.5px; fill: #55627A; opacity: .9; transition: opacity .5s ease; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .elab.gone { opacity: 0; }
-.edge.back { opacity: .75; stroke: #B494DB; stroke-width: 1.4; }
+.edge.back { opacity: .75; stroke: #004494; stroke-width: 1.4; }
 .piece { transition: transform 1.1s cubic-bezier(.5, .05, .2, 1), opacity .5s ease; }
 .piece.copy { opacity: 0; }
 .piece.copy.show { opacity: 1; }
-.pill { fill: #141833; stroke: #3A4170; stroke-width: 1.2; transition: all .5s ease; }
+.pill { fill: #fff; stroke: #8C97AB; stroke-width: 1.2; transition: all .5s ease; }
 .pill.lost { opacity: .35; }
-.pill.track { stroke-width: 2.4; filter: drop-shadow(0 0 6px rgba(254, 98, 99, .8)); stroke: #FE6263 !important; }
-.pl { font-size: 11px; fill: #E9E6F5; font-weight: 600; pointer-events: none; }
+.pill.track { stroke-width: 2.4; stroke: #B3261E !important; }
+.pl { font-size: 11px; fill: #1B2A4A; font-weight: 600; pointer-events: none; }
 .silo { opacity: 0; transition: opacity .6s ease; }
 .silo.on { opacity: 1; transition-delay: .5s; }
-.box { fill: rgba(255, 255, 255, .025); stroke-width: 1.4; stroke-dasharray: 5 4; }
-.sname { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+.box { fill: rgba(0, 68, 148, .03); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.sname { font-family: var(--bn-font); font-weight: 700; font-size: 14px; letter-spacing: .04em; }
 .glue { stroke-width: 3; stroke-dasharray: 2 3; opacity: .7; }
 .halo { opacity: 0; transition: opacity 1s ease 1s; }
 .halo.on { opacity: 1; }
 .dim { opacity: 0; transform: scale(.4); transform-origin: 852px 322px; transition: all .6s cubic-bezier(.3, 1.6, .5, 1); }
 .dim.on { opacity: 1; transform: none; transition-delay: 1.3s; }
-.dim-pill { fill: #1E2869; stroke: #64C8FA; stroke-width: 2.5; filter: drop-shadow(0 0 16px rgba(100, 200, 250, .7)); }
-.dim-t { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; fill: #fff; }
+.dim-pill { fill: #004494; stroke: #FFD617; stroke-width: 3; }
+.dim-t { font-family: var(--bn-font); font-weight: 700; font-size: 24px; fill: #fff; }
 </style>

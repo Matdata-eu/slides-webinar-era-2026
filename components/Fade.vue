@@ -30,11 +30,11 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 </template>
 
 <style scoped>
-.frame { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--c-stroke); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); background: #0F1830; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--c-stroke); background: var(--c-surface); }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: top left; opacity: 0; transition: opacity .9s ease; }
 .frame img.on { opacity: 1; }
 .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-.cap { font-size: 12.5px; color: #fff; background: rgba(30, 40, 105, .92); padding: 3px 10px; border-radius: 6px; border-left: 4px solid var(--c-sky); }
+.cap { font-size: 12.5px; color: #fff; background: #004494; padding: 3px 10px; border-radius: 3px; border-left: 4px solid #FFD617; }
 .dots { display: flex; gap: 5px; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-stroke); transition: background .4s; }
 .dots i.on { background: var(--c-sky); }

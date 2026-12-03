@@ -66,11 +66,11 @@ onUnmounted(() => timers.forEach(clearTimeout))
 .link.green, .flow.green { stroke: var(--c-green); } .link.purple, .flow.purple { stroke: var(--c-purple); }
 .link.next, .flow.next { stroke: var(--c-ink-mod); } .link.next { stroke-dasharray: 5 5; }
 .core { position: absolute; left: 450px; top: 150px; transform: translate(-50%, -50%); width: 150px; height: 150px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2A5BB8, #1E2869 70%); display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 3px var(--c-sky), 0 0 40px rgba(100, 200, 250, .45); z-index: 2; }
-.dim { font-family: 'Poppins', sans-serif; font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
-.dim-sub { font-size: 11px; color: #C4EFFF; margin-top: 4px; }
-.ring { position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--c-sky); opacity: 0; animation: ripple 3s ease-out infinite; }
+  background: #004494; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 4px #FFD617; z-index: 2; }
+.dim { font-family: var(--bn-font); font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
+.dim-sub { font-size: 11px; color: #D5E2F3; margin-top: 4px; }
+.ring { position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--c-sky); opacity: 0; }
 .ring.r2 { animation-delay: 1.5s; }
 @keyframes ripple { 0% { transform: scale(.9); opacity: .6 } 100% { transform: scale(1.5); opacity: 0 } }
 .card { position: absolute; width: 230px; background: var(--c-surface) !important; padding: 9px 13px; opacity: 0; transform: scale(.85); transition: all .45s cubic-bezier(.3, 1.5, .5, 1); z-index: 3; }
@@ -81,5 +81,5 @@ onUnmounted(() => timers.forEach(clearTimeout))
 .card.amber .kicker { color: var(--c-amber); } .card.green .kicker { color: var(--c-green); }
 .card.purple .kicker { color: var(--c-purple); } .card.next .kicker { color: var(--c-ink-mod); }
 .ct { font-size: 12.5px; line-height: 1.38; margin-top: 3px; }
-.ct :deep(b) { color: #fff; }
+.ct :deep(b) { color: var(--c-ink); }
 </style>

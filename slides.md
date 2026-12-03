@@ -7,10 +7,9 @@ info: |
   ERA webinar "Don't miss the ontology train!" · 3 December 2026.
 base: /
 routerMode: hash
-colorSchema: dark
+colorSchema: light
 layout: cover
 class: cdl-cover
-background: /assets/dim-background.png
 transition: slide-left
 mdc: true
 highlighter: shiki
@@ -25,7 +24,7 @@ drawings:
 <div class="cdl-cover-inner">
 
 <div class="flex items-center gap-3 mb-6">
-  <img src="/assets/matdata.svg" class="h-9 w-9" alt="Matdata logo" />
+  <img src="/assets/matdata.svg" class="h-9 w-9" style="filter: brightness(0) invert(1)" alt="Matdata logo" />
   <span class="text-lg font-bold">Matdata &</span>
   <img src="/assets/banenor-logo-inverted.svg" class="h-9" alt="Bane NOR logo" />
 </div>
@@ -51,7 +50,7 @@ for Bane NOR's Digital Infrastructure Model (DIM)
 <CoverTrack />
 
 <style>
-.cover-qr { position: absolute; right: 48px; bottom: 64px; z-index: 6; text-align: center; color: #fff; font-size: 12px; opacity: .9; }
+.cover-qr { position: absolute; right: 56px; bottom: 72px; z-index: 6; text-align: center; color: #fff; font-size: 12px; opacity: .9; }
 .cover-qr img { width: 96px; height: 96px; background: #fff; padding: 4px; border-radius: 8px; margin-bottom: 4px; }
 </style>
 
@@ -93,7 +92,7 @@ station: Start
 </div>
 
 <style>
-.part h3 { font-size: 1.35rem; margin: 8px 0 10px; color: #fff; }
+.part h3 { font-size: 1.35rem; margin: 8px 0 10px; color: var(--c-heading); }
 .part ul { font-size: 1rem; line-height: 1.7; }
 </style>
 
@@ -183,18 +182,19 @@ layout: full
 station: RINF
 ---
 
-# RINF is extracted from DIM, not kept next to it
+# The ERA ontology is mapped onto the railML ontology, and RINF is extracted from it
 
 <div class="grid grid-cols-5 gap-6 mt-1">
 
 <div class="col-span-2 text-sm leading-relaxed">
 
-- The same data that serves ETCS and planning is **translated to the ERA ontology** on every build.
-- A correction in a source system reaches RINF **without anyone touching RINF**.
-- Because DIM is a network of tracks, we can publish more than stations and lines.
+- DIM is described with the **railML ontology**: railML 3 and RailTopoModel as a knowledge graph.
+- The **ERA ontology is mapped onto it**, one rule per RINF parameter.
+- RINF is **extracted on every build**: a correction in a source system reaches RINF without anyone touching RINF.
+- DIM holds the **topology**, so we can publish more than stations and lines.
 
 <div v-click class="glass p-3 mt-4 glow-sky">
-Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, switches, signals and platforms, positioned on the network.
+Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, switches, signals and platforms, positioned on the topology.
 </div>
 
 </div>
@@ -202,7 +202,7 @@ Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, swit
 <div class="col-span-3">
   <div class="flex gap-2 mb-1 text-xs">
     <span class="lvl" :class="{ on: $clicks < 1 }">Macro: operational points + sections of line</span>
-    <span class="lvl" :class="{ on: $clicks >= 1 }">Micro: the tracks themselves</span>
+    <span class="lvl" :class="{ on: $clicks >= 1 }">Micro: the topology</span>
   </div>
   <RinfMacroMicro :step="$clicks" />
   <div class="text-xs muted text-right">schematic</div>
@@ -212,13 +212,13 @@ Norway sent the <b class="hl-sky">first micro-level submission</b>: tracks, swit
 
 <style>
 .lvl { padding: 2px 10px; border-radius: 99px; border: 1px solid var(--c-stroke); color: var(--c-ink-mod); transition: all .4s; }
-.lvl.on { border-color: var(--c-sky); color: var(--c-sky); background: rgba(100, 200, 250, .1); }
+.lvl.on { border-color: var(--c-sky); color: var(--c-sky); background: var(--c-blue-bg); }
 </style>
 
 <!--
-[0:50] Now RINF. It is extracted: on every build of DIM, the same data you just saw is translated into the ERA ontology. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
+[0:50] Now RINF. DIM is described with the railML ontology: railML 3 and RailTopoModel, as a knowledge graph. We mapped the ERA ontology onto that, parameter by parameter, and RINF is extracted through that mapping on every build. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
 Most countries publish RINF at macro level: operational points connected by sections of line.
-(click) Because DIM describes the network track by track, Norway could send the first submission at micro level: the real tracks, switches, signals and platforms, each with its position on the network.
+(click) Because DIM holds the topology, how every track connects to the next through the switches, Norway could send the first submission at micro level: the real tracks, switches, signals and platforms, each positioned on that topology.
 -->
 
 ---
@@ -228,9 +228,9 @@ Most countries publish RINF at macro level: operational points connected by sect
 <div class="flow mt-6">
   <div class="fbox src"><b>Source systems</b><span>network database, asset registers, timetable planning</span></div>
   <div class="arr">→</div>
-  <div class="fbox dim"><b>DIM</b><span>Bane NOR's own model, built on railML and RailTopoModel</span></div>
+  <div class="fbox dim"><b>DIM</b><span>Bane NOR's own model, described with the railML ontology</span></div>
   <div class="arr">→</div>
-  <div class="fbox rules"><b>Mapping rules</b><span>one rule per RINF parameter, written down as data</span></div>
+  <div class="fbox rules"><b>Mapping rules</b><span>the ERA ontology mapped onto the railML ontology, one rule per RINF parameter</span></div>
   <div class="arr">→</div>
   <div class="fbox era"><b>RINF in the ERA ontology</b><span>about 1.5 million facts</span></div>
   <div class="arr">→</div>
@@ -248,9 +248,9 @@ Most countries publish RINF at macro level: operational points connected by sect
 <style>
 .flow { display: flex; align-items: stretch; gap: 6px; }
 .fbox { flex: 1; background: var(--c-surface); border: 1px solid var(--c-stroke); border-radius: 12px; padding: 10px 10px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid var(--c-ink-subtle); }
-.fbox b { font-family: 'Poppins', sans-serif; font-size: 14px; color: #fff; line-height: 1.2; }
+.fbox b { font-family: var(--bn-font); font-size: 14px; color: var(--c-heading); line-height: 1.2; }
 .fbox span { font-size: 11.5px; line-height: 1.35; color: var(--c-ink-mod); }
-.fbox.dim { border-top-color: var(--c-sky); box-shadow: 0 0 18px rgba(100, 200, 250, .25); }
+.fbox.dim { border-top-color: var(--c-sky); }
 .fbox.rules { border-top-color: var(--c-purple); }
 .fbox.era { border-top-color: var(--c-amber); }
 .fbox.check { border-top-color: var(--c-green); }
@@ -261,7 +261,7 @@ Most countries publish RINF at macro level: operational points connected by sect
 </style>
 
 <!--
-[0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, built on railML and RailTopoModel. A set of mapping rules translates DIM into the ERA ontology, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
+[0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, described with the railML ontology. The mapping rules, the ERA ontology mapped onto the railML ontology, extract RINF from it, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
 Three choices. We kept our own model: the ERA ontology is the language we publish in, you don't have to rebuild your asset management on it. The mapping is a set of rules people can read, one per parameter. And we check the way ERA checks, on every run.
 -->
 
@@ -297,9 +297,9 @@ station: Challenges
 
 <style>
 .ch { padding: 12px 16px; }
-.ch h3 { font-size: 1.05rem; margin: 0 0 4px; color: #fff; }
+.ch h3 { font-size: 1.05rem; margin: 0 0 4px; color: var(--c-heading); }
 .ch p { font-size: .9rem; line-height: 1.45; margin: 0; color: var(--c-ink-mod); }
-.ch p b { color: #fff; }
+.ch p b { color: var(--c-ink); }
 </style>
 
 <!--
@@ -330,7 +330,7 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 
 <div class="col-span-3 grid grid-cols-2 gap-3">
 <div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ontology does not allow.</p><i>We fix the rule.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the network.</p><i>The source owner fixes it.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>"Not yet available", and a task to collect it.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-pink)"><div class="kicker">The shared rules</div><p>A check that does not fit reality, or two checks that contradict each other.</p><i>We raise it with ERA.</i></div>
 </div>
@@ -358,7 +358,7 @@ The important part: when the source is fixed, RINF is fixed, and so is every oth
 <div class="glass p-4" style="border-top:4px solid var(--c-sky)">
 <div class="kicker">What Bane NOR gives</div>
 <ul class="pc">
-<li>The Norwegian network in RINF, at <b>track level</b></li>
+<li>The Norwegian network in RINF, with its full <b>topology</b> (micro level)</li>
 <li><b>Feedback</b> on the ontology and the validation shapes, as public issues</li>
 <li>Experience shared with other infrastructure managers, in workshops like this one</li>
 </ul>
@@ -387,7 +387,7 @@ Publishing in a shared language turns a <span class="hl-amber">legal obligation<
 
 <!--
 [0:45] Bane NOR is a producer of RINF. But also a consumer.
-What we give: the network at track level, feedback on the ontology and the shapes as public issues, and experience.
+What we give: the network with its full topology, the micro level, feedback on the ontology and the shapes as public issues, and experience.
 What we get back: shared reference data, such as the border points and the code lists, that we don't have to invent. A free quality check on our own assets. The networks of our neighbours in the same language, so a route from Oslo to Stockholm is one question to one dataset. And tools that others build on RINF work on our data from day one. I'll show three in a minute.
 (click) That changes RINF from a legal obligation into something we use ourselves.
 -->
@@ -398,7 +398,7 @@ What we get back: shared reference data, such as the border points and the code 
 
 <div class="mt-4 max-w-3xl mx-auto text-left space-y-3">
 <div v-click class="tkw glass"><i class="num sky">1</i><b class="hl-sky">Build the graph for your own business, RINF follows.</b> Planning, ETCS, maps and RINF are views on one model.</div>
-<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">Keep your own model, publish in the shared one.</b> The ERA ontology is the common language, the mapping is a set of readable rules.</div>
+<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">Keep your own model, map the shared one onto it.</b> The ERA ontology mapped onto the railML ontology, as a set of readable rules.</div>
 <div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b> A fixed source improves every use.</div>
 <div v-click class="tkw glass"><i class="num amber">4</i><b class="hl-amber">Say "not yet available".</b> A visible gap is better than a guessed value.</div>
 <div v-click class="tkw glass"><i class="num pink">5</i><b class="hl-pink">Talk back.</b> The ontology is developed in the open; issues get answered and it improves.</div>
@@ -406,7 +406,7 @@ What we get back: shared reference data, such as the border points and the code 
 
 <style>
 .tkw { padding: 9px 14px; font-size: 1.05rem; line-height: 1.35; }
-.num { margin-right: 10px; vertical-align: middle; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-family: 'Poppins', sans-serif; color: #0B1226; font-size: 14px; }
+.num { margin-right: 10px; vertical-align: middle; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; font-family: var(--bn-font); color: #fff; font-size: 14px; }
 .num.sky { background: var(--c-sky); } .num.amber { background: var(--c-amber); } .num.green { background: var(--c-green); } .num.purple { background: var(--c-purple); } .num.pink { background: var(--c-pink); }
 .hl-pink { color: var(--c-pink); }
 </style>
@@ -414,7 +414,7 @@ What we get back: shared reference data, such as the border points and the code 
 <!--
 [0:50] Five lessons.
 (click) Build the graph for your own business, and RINF follows. Planning, ETCS, the maps and RINF are views on one model. Generate RINF, don't maintain it.
-(click) Keep your own model and publish in the shared one. The mapping is a set of rules people can read.
+(click) Keep your own model and map the shared one onto it. For us: the ERA ontology mapped onto the railML ontology, as rules people can read.
 (click) Validate on every run and give every finding an owner.
 (click) Say "not yet available". A visible gap is better than a guessed value.
 (click) And talk back. The ontology is developed in the open. We filed issues, they were answered, and the ontology got better.
@@ -508,7 +508,7 @@ There is a vehicle check: describe a train and see where it can run. And a data 
 </div>
 
 <!--
-[1:00] Routebook asks: what can you do with track-level RINF data? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items. The other views: a schematic of the tracks, a drive view, and a strip like a paper route book.
+[1:00] Routebook asks: what can you do with micro-level RINF data, the topology? Pick two stations. It computes the route over the tracks and lists what a driver meets along the way, in order: speed, gradient, tunnels, signals, switches, stations. Here Oslo to Drammen: forty kilometres, almost three hundred items. The other views: a schematic of the tracks, a drive view, and a strip like a paper route book.
 It works across borders, and it is honest about gaps: every line says whether the value comes from RINF, is derived, or is missing. It is a demonstration, not an operational route book. But it shows what becomes possible when infrastructure managers publish the micro level.
 -->
 
@@ -551,12 +551,16 @@ class: tt-slide
 .tt-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .tt-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(6, 10, 18, .82) 0%, rgba(6, 10, 18, .35) 55%, rgba(6, 10, 18, .1) 100%); }
 .tt-slide > *:not(.tt-video):not(.tt-shade) { position: relative; z-index: 1; }
+.slidev-layout.tt-slide { color: #E6EEF9; }
+.tt-slide b, .tt-slide strong { color: #fff !important; }
+.tt-slide .app-foot span { color: #B8C6DA; }
+.tt-slide .app-foot img { border: 0; }
 .tt-slide h1 { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff; }
 .tt-slide h1::after { background: #F5B700 !important; box-shadow: none !important; }
 .tt-logo { height: 34px; margin-bottom: 14px; }
 .tt-list li { margin-bottom: 8px; font-size: 1rem; line-height: 1.45; }
 .tt-card { border: 1px solid rgba(120, 170, 230, .28); border-radius: 14px; background: rgba(8, 22, 42, .82); padding: 14px 16px; backdrop-filter: blur(4px); }
-.tt-card b { display: block; color: #8CC4FF; font-size: 1rem; }
+.tt-card b { display: block; color: #8CC4FF !important; font-size: 1rem; }
 .tt-card span { font-size: .92rem; color: #DFE9F4; line-height: 1.4; }
 </style>
 
@@ -583,8 +587,8 @@ class: tt-slide
 
 <style>
 .foss { padding: 14px 14px; }
-.foss .ic { font-family: 'Poppins', sans-serif; font-size: 1.7rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 8px; }
-.foss b { display: block; font-size: 1.02rem; color: #fff; margin-bottom: 4px; }
+.foss .ic { font-family: var(--bn-font); font-size: 1.7rem; font-weight: 700; color: var(--c-heading); line-height: 1; margin-bottom: 8px; }
+.foss b { display: block; font-size: 1.02rem; color: var(--c-heading); margin-bottom: 4px; }
 .foss p { font-size: .82rem; line-height: 1.42; margin: 0; color: var(--c-ink-mod); }
 </style>
 
@@ -633,7 +637,7 @@ station: Q&A
 
 <style>
 .lk { padding: 4px 12px 5px; margin-bottom: 5px; border-left: 3px solid var(--c-sky); line-height: 1.25; }
-.lk b { font-size: 13px; color: #fff; }
+.lk b { font-size: 13px; color: var(--c-heading); }
 .lk i { font-style: normal; font-size: 11.5px; color: var(--c-ink-mod); margin-left: 4px; }
 .lk span { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--c-sky); }
 </style>

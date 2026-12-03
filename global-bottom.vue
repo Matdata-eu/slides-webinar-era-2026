@@ -72,7 +72,7 @@ const onClip = computed(() => currentLayout.value === 'full')
       <line :x1="X0" :y1="Y" :x2="X1 + 14" :y2="Y" class="sleepers" />
       <line :x1="X0" :y1="Y" :x2="X1 + 14" :y2="Y" class="ahead" />
       <!-- the track the train has built -->
-      <rect :x="X0" :y="Y - 1" height="2" class="done" fill="url(#tt-done)" filter="url(#tt-glow)" :style="{ width: `${trainX - X0}px` }" />
+      <rect :x="X0" :y="Y - 1" height="2" class="done" fill="url(#tt-done)" :style="{ width: `${trainX - X0}px` }" />
 
       <g v-for="s in stops" :key="s.page">
         <!-- a triple hanging off the track: node → literal (→ another node) -->
@@ -133,7 +133,7 @@ const onClip = computed(() => currentLayout.value === 'full')
 
 <style scoped>
 .tt { position: absolute; left: 0; right: 0; bottom: 0; height: 42px; pointer-events: none; z-index: 20; }
-.tt.clip { background: linear-gradient(to top, rgba(10, 16, 34, .92), rgba(10, 16, 34, .55) 70%, transparent); }
+.tt.clip { background: linear-gradient(to top, rgba(255, 255, 255, .95), rgba(255, 255, 255, .7) 70%, transparent); }
 .tt-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .sleepers { stroke: var(--c-ink-subtle); stroke-width: 5; stroke-dasharray: 1 4; opacity: .35; }
 .ahead { stroke: var(--c-ink-subtle); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .55; }
@@ -141,7 +141,7 @@ const onClip = computed(() => currentLayout.value === 'full')
 .node { fill: var(--c-bg); stroke: var(--c-ink-subtle); stroke-width: 1; transition: all .4s ease .7s; }
 .node.on { fill: var(--c-sky); stroke: var(--c-sky); }
 .node.st.on { fill: #fff; stroke: var(--c-sky); stroke-width: 1.6; }
-.kg { opacity: 0; transform-box: fill-box; transition: opacity .5s ease .9s; }
+.kg { display: none; opacity: 0; transform-box: fill-box; transition: opacity .5s ease .9s; }
 .kg.on { opacity: .9; }
 .kg-edge { stroke: var(--c-ink-mod); stroke-width: .6; }
 .st .loop { fill: none; stroke: var(--c-ink-subtle); stroke-width: 1; stroke-dasharray: 2 2; transition: all .5s ease .7s; }

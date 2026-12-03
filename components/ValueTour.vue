@@ -18,7 +18,7 @@ const stops = [
 ]
 const HUB = { x: 70, y: 170 }
 const path = `M ${HUB.x} ${HUB.y} ` + stops.map(p => `L ${p.x} ${p.y}`).join(' ')
-const tones = ['#64C8FA', '#4DD6E0', '#2384EB', '#8D66BA', '#EB518F', '#FE6263', '#FAC414', '#35DE6D']
+const tones = Array(8).fill('#004494')
 
 const { isPrintMode } = useNav()
 const isActive = useIsSlideActive()
@@ -38,14 +38,14 @@ onUnmounted(() => timers.forEach(clearTimeout))
     <svg viewBox="0 0 940 340" class="svg">
       <defs>
         <linearGradient id="vt-line" x1="0" x2="1">
-          <stop offset="0" stop-color="#64C8FA" />
-          <stop offset=".55" stop-color="#8D66BA" />
-          <stop offset="1" stop-color="#EB518F" />
+          <stop offset="0" stop-color="#0E6BB8" />
+          <stop offset=".55" stop-color="#004494" />
+          <stop offset="1" stop-color="#004494" />
         </linearGradient>
       </defs>
       <path :d="path" class="bed" />
-      <path id="vt-path" :d="path" class="line" :class="{ on: isActive || isPrintMode }" pathLength="100" />
-      <circle r="7" class="runner">
+      <path id="vt-path" :d="path" class="line" :class="{ on: isActive && !isPrintMode, still: isPrintMode }" pathLength="100" />
+      <circle v-if="!isPrintMode" r="7" class="runner">
         <animateMotion dur="7s" repeatCount="indefinite" begin="3s"><mpath href="#vt-path" /></animateMotion>
       </circle>
 
@@ -66,20 +66,21 @@ onUnmounted(() => timers.forEach(clearTimeout))
 
 <style scoped>
 .svg { width: 100%; height: 340px; display: block; overflow: visible; }
-.bed { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
+.bed { fill: none; stroke: rgba(0, 68, 148, .08); stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
 .line { fill: none; stroke: url(#vt-line); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round;
-  stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 8px rgba(141, 102, 186, .6)); }
+  stroke-dasharray: 100; stroke-dashoffset: 100; }
 .line.on { animation: draw 2.8s ease-out .3s forwards; }
+.line.still { stroke-dashoffset: 0; }
 @keyframes draw { to { stroke-dashoffset: 0 } }
-.runner { fill: #fff; filter: drop-shadow(0 0 8px #fff); }
-.hub-c { fill: #1E2869; stroke: #64C8FA; stroke-width: 3; filter: drop-shadow(0 0 18px rgba(100, 200, 250, .6)); }
-.hub-t { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; fill: #fff; }
+.runner { fill: #FFD617; stroke: #004494; stroke-width: 2; }
+.hub-c { fill: #004494; stroke: #FFD617; stroke-width: 3; }
+.hub-t { font-family: var(--bn-font); font-weight: 700; font-size: 22px; fill: #fff; }
 .stop { opacity: .15; transition: opacity .4s ease; }
 .stop.on { opacity: 1; }
 .stop.on .st { animation: ping .6s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes ping { from { r: 4 } }
-.st { fill: #0B0C1C; stroke-width: 4; }
-.num { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; }
-.lab { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; fill: #fff; }
+.st { fill: #fff; stroke-width: 4; }
+.num { font-family: var(--bn-font); font-weight: 700; font-size: 13px; }
+.lab { font-family: var(--bn-font); font-weight: 600; font-size: 15px; fill: var(--c-ink); }
 .desc { font-size: 12px; fill: var(--c-ink-mod); }
 </style>

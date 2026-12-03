@@ -28,7 +28,7 @@
 .ct { position: absolute; left: 0; right: 0; bottom: 0; height: 42px; z-index: 5; }
 .svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .sleepers { stroke: rgba(255, 255, 255, .5); stroke-width: 5; stroke-dasharray: 1 4; opacity: .35; }
-.rail { stroke: #64C8FA; stroke-width: 1.4; opacity: .7; }
+.rail { stroke: #FFD617; stroke-width: 1.4; opacity: .7; }
 .train { animation: roll 2.6s cubic-bezier(.2, .7, .3, 1) .4s both; }
 @keyframes roll { from { transform: translateX(-80px) } to { transform: translateX(70px) } }
 .wagon { fill: #E8EEF8; stroke: #1E2869; stroke-width: .5; }

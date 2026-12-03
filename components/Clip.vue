@@ -63,6 +63,6 @@ watch([isActive, video], ([active, el]) => {
 .clip.full { position: absolute; inset: 0; background: #fff; }
 .clip.full video, .clip.full img { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; }
 .clip.full figcaption { position: absolute; left: 16px; bottom: 14px; margin: 0; opacity: 1; font-size: 13px;
-  background: rgba(30, 40, 105, .92); color: #fff; padding: 6px 12px; border-radius: 6px;
-  border-left: 4px solid var(--c-sky); max-width: 70%; }
+  background: #004494; color: #fff; padding: 6px 12px; border-radius: 3px;
+  border-left: 4px solid #FFD617; max-width: 70%; }
 </style>
