@@ -4,6 +4,7 @@
 import { onUnmounted, ref, watch } from 'vue'
 import { useIsSlideActive, useNav } from '@slidev/client'
 const props = withDefaults(defineProps<{ shots: { src: string, caption: string }[], every?: number, fit?: string }>(), { every: 3500, fit: 'cover' })
+const asset = (p?: string) => (p && p.startsWith('/') ? import.meta.env.BASE_URL + p.slice(1) : p)
 const { isPrintMode } = useNav()
 const isActive = useIsSlideActive()
 const at = ref(0)
@@ -19,7 +20,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 <template>
   <div class="fade">
     <div class="frame">
-      <img v-for="(s, i) in shots" :key="s.src" :src="s.src" :alt="s.caption" :class="{ on: i === at }" :style="{ objectFit: fit }" />
+      <img v-for="(s, i) in shots" :key="s.src" :src="asset(s.src)" :alt="s.caption" :class="{ on: i === at }" :style="{ objectFit: fit }" />
     </div>
     <div class="bar">
       <span class="cap">{{ shots[at].caption }}</span>

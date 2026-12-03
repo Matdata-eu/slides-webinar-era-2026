@@ -5,6 +5,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useIsSlideActive, useNav } from '@slidev/client'
 const props = defineProps<{ src: string, poster?: string, caption?: string, full?: boolean }>()
+const asset = (p?: string) => (p && p.startsWith('/') ? import.meta.env.BASE_URL + p.slice(1) : p)
 const { isPrintMode } = useNav()
 const isActive = useIsSlideActive()
 const video = ref<HTMLVideoElement>()
@@ -14,7 +15,7 @@ const isImage = computed(() => /\.(png|jpe?g|webp|svg)$/i.test(props.src))
 let blob: Promise<Blob> | undefined
 const gifUrl = ref<string>()
 async function restartGif() {
-  blob ??= fetch(props.src).then(r => r.blob())
+  blob ??= fetch(asset(props.src)!).then(r => r.blob())
   const url = URL.createObjectURL(await blob)
   if (gifUrl.value) URL.revokeObjectURL(gifUrl.value)
   gifUrl.value = url
@@ -38,10 +39,10 @@ watch([isActive, video], ([active, el]) => {
 
 <template>
   <figure class="clip" :class="{ full }">
-    <img v-if="isPrintMode && poster" :src="poster" alt="" />
-    <img v-else-if="isGif" :src="gifUrl ?? src" alt="" />
-    <img v-else-if="isImage" :src="src" alt="" />
-    <video v-else ref="video" :src="src" :poster="poster" loop muted playsinline preload="auto" />
+    <img v-if="isPrintMode && poster" :src="asset(poster)" alt="" />
+    <img v-else-if="isGif" :src="gifUrl ?? asset(src)" alt="" />
+    <img v-else-if="isImage" :src="asset(src)" alt="" />
+    <video v-else ref="video" :src="asset(src)" :poster="asset(poster)" loop muted playsinline preload="auto" />
     <figcaption v-if="caption">{{ caption }}</figcaption>
   </figure>
 </template>

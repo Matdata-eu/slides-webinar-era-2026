@@ -516,7 +516,7 @@ It works across borders, and it is honest about gaps: every line says whether th
 class: tt-slide
 ---
 
-<video v-if="!$slidev.nav.isPrintMode" class="tt-video" src="/assets/tripletrail-bg.mp4" poster="/assets/tripletrail-bg.png" autoplay loop muted playsinline />
+<BgVideo src="/assets/tripletrail-bg.mp4" poster="/assets/tripletrail-bg.png" />
 <div class="tt-shade" />
 
 <img src="/assets/tripletrail-logo-dark.svg" class="tt-logo" alt="TripleTrail" />
