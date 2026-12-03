@@ -89,7 +89,7 @@ const captions = [
   ['The railway is the most fantastic domain there is.', 'No other industry packs this many distinct concepts and niche specialities into one system.'],
   ['Then computers came along.', 'We took this beautiful, complete model, dropped it on the floor, and it broke into a million pieces.'],
   ['We picked up the pieces that suited us…', '…glued them together our own way, and called them “use cases”. Count the track segments.'],
-  ['DIM restores the complete picture.', 'One model of the railway, every concept in its place, every use case a view on it.'],
+  ['DIM, a knowledge graph, restores the complete picture.', 'One model of the railway, every concept in its place, every use case a view on it.'],
 ]
 </script>
 
@@ -140,6 +140,7 @@ const captions = [
         <rect :x="DX - 70" :y="DY - 24" width="140" height="48" rx="24" class="dim-pill" />
         <text :x="DX" :y="DY + 9" text-anchor="middle" class="dim-t">DIM</text>
         <text :x="DX" :y="DY + 42" text-anchor="middle" class="dim-full">Digital Infrastructure Model</text>
+        <text :x="DX" :y="DY + 58" text-anchor="middle" class="dim-kg">a railway knowledge graph</text>
       </g>
     </svg>
   </div>
@@ -175,5 +176,6 @@ const captions = [
 .dim.on { opacity: 1; transform: none; transition-delay: 1.3s; }
 .dim-pill { fill: #004494; stroke: #FFD617; stroke-width: 3; }
 .dim-t { font-family: var(--bn-font); font-weight: 700; font-size: 24px; fill: #fff; }
+.dim-kg { font-family: var(--bn-font); font-size: 12px; fill: var(--c-ink-mod); }
 .dim-full { font-family: var(--bn-font); font-weight: 700; font-size: 13px; fill: var(--c-heading); }
 </style>

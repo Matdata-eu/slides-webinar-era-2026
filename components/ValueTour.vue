@@ -52,6 +52,8 @@ onUnmounted(() => timers.forEach(clearTimeout))
       <g class="hub">
         <circle :cx="HUB.x" :cy="HUB.y" r="40" class="hub-c" />
         <text :x="HUB.x" :y="HUB.y + 8" text-anchor="middle" class="hub-t">DIM</text>
+        <text :x="HUB.x" :y="HUB.y + 58" text-anchor="middle" class="hub-s">Digital Infrastructure Model</text>
+        <text :x="HUB.x" :y="HUB.y + 73" text-anchor="middle" class="hub-s2">knowledge graph</text>
       </g>
 
       <g v-for="(p, i) in stops" :key="p.l" class="stop" :class="{ on: i < lit }">
@@ -74,6 +76,8 @@ onUnmounted(() => timers.forEach(clearTimeout))
 @keyframes draw { to { stroke-dashoffset: 0 } }
 .runner { fill: #FFD617; stroke: #004494; stroke-width: 2; }
 .hub-c { fill: #004494; stroke: #FFD617; stroke-width: 3; }
+.hub-s { font-family: var(--bn-font); font-weight: 700; font-size: 10.5px; fill: var(--c-heading); }
+.hub-s2 { font-family: var(--bn-font); font-size: 10.5px; fill: var(--c-ink-mod); }
 .hub-t { font-family: var(--bn-font); font-weight: 700; font-size: 22px; fill: #fff; }
 .stop { opacity: .15; transition: opacity .4s ease; }
 .stop.on { opacity: 1; }

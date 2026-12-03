@@ -446,8 +446,8 @@ station: Open source
   { src: '/assets/atlas/1-profile.png', caption: 'Line profile: speed, contact line and gauge between two stations' },
   { src: '/assets/atlas/2-europe.png', caption: 'Every country and infrastructure manager, production and test data' },
   { src: '/assets/atlas/3-datasets.png', caption: 'Every published dataset, with its status and date' },
-  { src: '/assets/atlas/4-describe.png', caption: 'Everything RINF knows about one element' },
-  { src: '/assets/atlas/5-graph.png', caption: 'How an element is connected to the rest' },
+  { src: '/assets/atlas/4-element.png', caption: 'Click any element: its properties and the result of the ERA checks' },
+  { src: '/assets/atlas/5-profile-detail.png', caption: 'Oslo S to Lillestrøm: speed, contact line, voltage and gauge per section' },
 ]" />
 </div>
 
