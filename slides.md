@@ -72,7 +72,7 @@ station: Start
 <ul>
 <li>One asset knowledge graph for the whole railway</li>
 <li>What it is <b>used for</b>, every day</li>
-<li>RINF is <b>one of those uses</b>, with the ERA ontology</li>
+<li>RINF is <b>one of those use cases</b>, with the ERA ontology</li>
 <li>Mapping challenges and data quality</li>
 <li>Producer <b>and</b> consumer, lessons learnt</li>
 </ul>
@@ -97,7 +97,7 @@ station: Start
 </style>
 
 <!--
-[0:20] Two parts. First the infrastructure manager's side: the knowledge graph Bane NOR manages its assets in, what it is used for, and how RINF comes out of it as one of those uses. Then tools: three open-source applications built on RINF and the ERA ontology that anyone here can use tomorrow.
+[0:20] Two parts. First the infrastructure manager's side: the knowledge graph Bane NOR manages its assets in, what it is used for, and how RINF comes out of it as one of those use cases. Then tools: three open-source applications built on RINF and the ERA ontology that anyone here can use tomorrow.
 -->
 
 ---
@@ -172,15 +172,15 @@ layout: full
 station: RINF
 ---
 
-# The ERA ontology is mapped onto the railML ontology, and RINF is extracted from it
+# DIM is mapped to the ERA ontology, and RINF is generated from it
 
 <div class="grid grid-cols-5 gap-6 mt-1">
 
 <div class="col-span-2 text-sm leading-relaxed">
 
-- DIM is initially described with the **railML ontology**: railML 3 and RailTopoModel as a knowledge graph.
-- The **ERA ontology is mapped onto it**, one rule per RINF parameter.
-- RINF is **extracted on every build**: a correction in a source system reaches RINF without anyone touching RINF.
+- DIM is described with the **railML ontology**: railML 3 and RailTopoModel as a knowledge graph.
+- **Rules map it to the ERA ontology**, parameter by parameter.
+- RINF is **generated on every build**: a correction in a source system reaches the next RINF export without anyone editing RINF.
 - DIM holds the **topology**, so we can publish more than stations and lines.
 
 <div v-click class="glass p-3 mt-4 glow-sky">
@@ -206,7 +206,7 @@ We are proud to be able to say that Norway sent the <b class="hl-sky">first micr
 </style>
 
 <!--
-[0:50] Now RINF. DIM is initially described with the railML ontology: railML 3 and RailTopoModel, as a knowledge graph. We mapped the ERA ontology onto that, parameter by parameter, and RINF is extracted through that mapping on every build. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
+[0:50] Now RINF. DIM is described with the railML ontology: railML 3 and RailTopoModel, as a knowledge graph. Rules map it to the ERA ontology, parameter by parameter, and RINF is generated through that mapping on every build. When someone corrects a platform length in the source system, RINF follows; nobody edits RINF.
 Most countries publish RINF at macro level: operational points connected by sections of line.
 (click) Because DIM holds the topology, how every track connects to the next through the switches, we are proud to say that Norway sent the first submission at micro level: the real tracks, switches, signals and platforms, each positioned on that topology.
 -->
@@ -220,7 +220,7 @@ Most countries publish RINF at macro level: operational points connected by sect
   <div class="arr">→</div>
   <div class="fbox dim"><b>DIM</b><span>Bane NOR's own model, described with the railML ontology</span></div>
   <div class="arr">→</div>
-  <div class="fbox rules"><b>Mapping rules</b><span>the ERA ontology mapped onto the railML ontology, one rule per RINF parameter</span></div>
+  <div class="fbox rules"><b>Mapping rules</b><span>from the railML ontology to the ERA ontology, parameter by parameter</span></div>
   <div class="arr">→</div>
   <div class="fbox era"><b>RINF in the ERA ontology</b><span>about 1.5 million facts</span></div>
   <div class="arr">→</div>
@@ -251,7 +251,7 @@ Most countries publish RINF at macro level: operational points connected by sect
 </style>
 
 <!--
-[0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, described with the railML ontology. The mapping rules, the ERA ontology mapped onto the railML ontology, extract RINF from it, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
+[0:45] How does it work, without the technical detail? The source systems feed DIM, Bane NOR's own model, described with the railML ontology. The mapping rules, from the railML ontology to the ERA ontology, generate RINF from it, and the result is checked with ERA's own published validation shapes before anything is uploaded. Findings flow back.
 Three choices. We build from our own model and enriched it with the ERA ontology: that is the shared language we publish in. The mapping is a set of rules people can read, one per parameter. And we check the way ERA checks, on every run.
 -->
 
@@ -264,7 +264,7 @@ Three choices. We build from our own model and enriched it with the ERA ontology
 <div class="col-span-2 text-sm leading-relaxed">
 
 - Every run is validated with **ERA's validation shapes**, before upload.
-- Each finding gets an **owner**: it is one of four kinds.
+- Each finding is one of four kinds, each with its own **owner**.
 - Fixing the source fixes RINF **and** every other use of DIM.
 
 <div class="glass p-3 mt-4" style="border-left:4px solid var(--c-green)">
@@ -275,7 +275,7 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 
 <div class="col-span-3 grid grid-cols-2 gap-3">
 <div class="dq glass" style="border-top:3px solid var(--c-purple)"><div class="kicker">Our rules</div><p>The translation is wrong. Example: a date written in a form the ERA SHACL rules do not allow.</p><i>We fix the rule.</i></div>
-<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset itself is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
+<div class="dq glass" style="border-top:3px solid var(--c-sky)"><div class="kicker">Our data</div><p>The asset data is incomplete. Example: a switch with no position on the topology.</p><i>The source owner fixes it.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-amber)"><div class="kicker">Data we don't have</div><p>A parameter no system holds yet.</p><i>We are building a managed way to fill it in.</i></div>
 <div class="dq glass" style="border-top:3px solid var(--c-pink)"><div class="kicker">The shared rules</div><p>A check that does not fit reality, or two checks that contradict each other.</p><i>We raise it with ERA.</i></div>
 </div>
@@ -289,7 +289,7 @@ Between two runs this week, the blocking findings went from <b class="hl-green">
 </style>
 
 <!--
-[0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. The useful step is to give each finding an owner. There are four kinds.
+[0:50] Data quality, the portal you saw. For RINF, every run is validated with ERA's shapes before we upload. Each finding is one of four kinds, each with its own owner.
 Our rules: the translation is wrong, we fix the rule. Our data: the asset is incomplete, for example a switch without a position; that goes to the owner of the source system. Data we don't have: that goes to the system we are building to fill in those blanks. And the shared rules: sometimes a check doesn't fit reality, and then we raise it with ERA.
 The important part: when the source is fixed, RINF is fixed, and so is every other use of DIM. RINF validation is a free quality check on our asset data.
 -->
@@ -324,7 +324,7 @@ station: Challenges
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-green)">
 <h3>5 · Agreeing on meaning</h3>
-<p><b>Semantic alignment is hard</b>: what is a primary location, what does "part of" mean, what does validity mean? It is even harder when applications are already locked in to bad semantics, and the history is not helping.</p>
+<p><b>Semantic alignment is hard</b>: what is a primary location, what does "part of" mean, what does validity mean? It is even harder when applications and legacy data are already built on inconsistent semantics.</p>
 </div>
 
 <div v-click class="ch glass" style="border-left:4px solid var(--c-teal)">
@@ -347,7 +347,7 @@ station: Challenges
 (click) Two: parameters nobody keeps. RINF asks for values that no asset system holds, for example the maximum permitted train length per track. We are building a system to fill in those blanks in a way we can manage, instead of hard-coding them in the mapping rules or in temporary GIS applications.
 (click) Three: national words on European lists. Our types of stations and signals must map to ERA's code lists, and some don't match cleanly. A block post: operational point or not? Infrastructure managers answer that differently today.
 (click) Four: a moving target. The ontology improves, which is good; version 4.0 is out. But other readers of RINF move at their own pace, so for a while we publish the old form and the new one together, and we need to know which version of the checks an upload is validated against.
-(click) Five, the biggest one: agreeing on meaning. What is a primary location? What does "part of" mean? What does validity mean? Finding semantic alignment is hard, and even harder when applications are already locked in to bad semantics and the history is not helping.
+(click) Five, the biggest one: agreeing on meaning. What is a primary location? What does "part of" mean? What does validity mean? Finding semantic alignment is hard, and even harder when applications and legacy data are already built on inconsistent semantics.
 (click) Six: the checks need checking too. The shared validation rules are young. We raised dozens of public issues, most on checks that never fired or that rejected valid data. Many were fixed within weeks, and that is how it should work.
 -->
 
@@ -400,7 +400,7 @@ What we get back: shared reference data, such as the border points and the code 
 
 <div class="mt-4 max-w-3xl mx-auto text-left space-y-3">
 <div v-click class="tkw glass"><i class="num sky">1</i><b class="hl-sky">Build the graph for your own business, RINF follows.</b> Planning, ETCS, maps and RINF are views on one model.</div>
-<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">RDF lets several data models describe the same data.</b> Our own, railML's and ERA's, combined on the same data, work fine for us.</div>
+<div v-click class="tkw glass"><i class="num purple">2</i><b class="hl-purple">RDF lets several data models describe the same data.</b> We use our own, railML's and ERA's side by side on the same data.</div>
 <div v-click class="tkw glass"><i class="num green">3</i><b class="hl-green">Validate on every run, and give every finding an owner.</b> A fixed source system improves every use.</div>
 <div v-click class="tkw glass"><i class="num pink">4</i><b class="hl-pink">Talk back.</b> The ontology is developed in the open; issues get answered and it improves.</div>
 </div>
@@ -415,7 +415,7 @@ What we get back: shared reference data, such as the border points and the code 
 <!--
 [0:45] Four lessons.
 (click) Build the graph for your own business, and RINF follows. Planning, ETCS, the maps and RINF are views on one model. Generate RINF, don't maintain it.
-(click) RDF lets several data models describe the same data. Our own model, railML's and ERA's, combined on the same data, work fine for us. You don't have to choose one.
+(click) RDF lets several data models describe the same data. We use our own model, railML's and ERA's side by side on the same data. You don't have to choose one.
 (click) Validate on every run and give every finding an owner. A fixed source system improves every use.
 (click) And talk back. The ontology is developed in the open. We filed issues, they were answered, and the ontology got better.
 -->
@@ -533,7 +533,7 @@ class: tt-slide
 - Stores data in the **ERA ontology**, or any other
 - Understands **where things are** and **how to get from A to B**: maps and routes are built in
 - Runs **rules and validation** itself: the RINF conversion and ERA's checks
-- A drop-in for the open-source database many of us already use
+- A drop-in for triple stores many of us already use
 - A drop-in for RDF libraries such as **Oxigraph**, **pySHACL** and **RDFLib**
 
 <div class="app-foot">
@@ -569,7 +569,7 @@ class: tt-slide
 
 <!--
 [1:00] The third one sits underneath. TripleTrail is a fast RDF database for this kind of data. It stores data in the ERA ontology, or any other. What makes it different: it understands where things are and how to get from A to B. Maps and routes are built in, which is what railway questions need. And it runs the rules and the validation itself.
-It is a drop-in for the database many of us use, and for RDF libraries such as Oxigraph, pySHACL and RDFLib.
+It is a drop-in for triple stores many of us already use, and for RDF libraries such as Oxigraph, pySHACL and RDFLib.
 (click) It is the engine for the coming version 2 of RINF Atlas, which is not finished yet: the map, the search and the checks will all run on it. All of RINF, forty million facts, loads in sixteen minutes on a small server.
 -->
 
